@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
 SITE = "https://veganfoodtravel.com"
 GUIDE_LIST = []
+BUY_URL = "https://buy.stripe.com/aFa6oH0LJ5GL1Iy4nI0sU08"
+EBOOK_PATH = "/files/f7c2a9e41b6d4e08a3c5/vegan-food-travel-field-guide.pdf"
+PRICE = "US$9"
 N_COUNTRIES = 0
 N_LANGS = 0
 BRAND = "Vegan Food Travel"
@@ -149,6 +152,10 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,42,34,.08),
 .founder img.face{border-radius:50%;object-fit:cover;flex:none;box-shadow:var(--shadow)}
 figure.portrait{float:right;width:min(300px,40%);margin:6px 0 18px 26px}figure.portrait img{width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
 @media (max-width:600px){figure.portrait{float:none;width:100%;margin:10px 0 18px}}
+.buybox{display:flex;gap:22px;align-items:center;justify-content:space-between;background:#F1EFE6;border:1px solid rgba(47,107,69,.18);border-radius:18px;padding:20px 24px;margin:30px 0}
+.buybox h3{margin:2px 0 6px;font-size:20px}.buybox p{margin:0}.buybox .btn{flex:none}
+@media (max-width:640px){.buybox{flex-direction:column;align-items:flex-start}}
+ol.toc2{columns:2}
 .plan{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0 30px}
 .plan a{display:block;height:100%;background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);text-decoration:none;color:inherit}
 .plan a:hover{transform:translateY(-2px)}.plan b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:6px;color:var(--brand)}.plan span{font-size:15px;opacity:.8}
@@ -252,7 +259,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 </main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><img src="/brand/logo-light.svg" alt="{BRAND}" width="230" height="45"><p style="margin-top:12px">{e(DESCRIPTOR)} Written from over 30 years of travel and {YEARS_VEGAN} years vegan.</p></div>
-<div><h2>Explore</h2><ul><li><a href="/#countries">All countries</a></li><li><a href="/phrase-cards/">Phrase cards</a></li><li><a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a></li><li><a href="/vegan-meals-on-flights/">Vegan meals on flights</a></li><li><a href="/free-guide/">Free pack</a></li></ul></div>
+<div><h2>Explore</h2><ul><li><a href="/#countries">All countries</a></li><li><a href="/phrase-cards/">Phrase cards</a></li><li><a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a></li><li><a href="/vegan-meals-on-flights/">Vegan meals on flights</a></li><li><a href="/free-guide/">Free pack</a></li><li><a href="/field-guide/">Field guide (PDF)</a></li></ul></div>
 <div><h2>About</h2><ul><li><a href="/about/">About &amp; how I check</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms &amp; disclosure</a></li><li><a href="/photo-credits/">Photo credits</a></li></ul></div>
 </div><p class="fine">© {YEAR} {BRAND}. Nobody pays to be included. Photos are free-licensed from Wikimedia Commons and credited on each page.</p></div></footer>
 {ERRORS_JS}
@@ -356,6 +363,7 @@ def country_page(c, countries, i):
 {shop_html}
 {phr_html}
 {faq_html}
+{buy_box()}
 <h2 id="plan">Plan your trip to {e(name)}</h2>
 <ul>{guide_links(GUIDE_LIST)}</ul>
 {f"""<h2 id="why">Why {e(name)}</h2>
@@ -395,6 +403,7 @@ def home(countries):
 {f'<h2 id="more-countries">More countries I know well</h2><p class="muted">Each one a country I have eaten my way around, including home, New Zealand.</p><ul class="grid">{more_cards}</ul>' if more_cards else ''}
 <h2 id="guides">Plan your trip</h2>
 <ul class="plan">{"".join(f'<li><a href="/{g["slug"]}/"><b>{e(g["h1"][0].upper() + g["h1"][1:])}</b><span>{e(g["description"])}</span></a></li>' for g in GUIDE_LIST)}</ul>
+{buy_box()}
 <h2>How it works</h2>
 <ol class="steps"><li><b>Find the dishes that are already vegan.</b><br>Every country has traditional food that never had meat in it. Each guide starts there.</li>
 <li><b>Know what to watch for.</b><br>Fish sauce in Thailand, dashi in Japan, lard in Mexico. The hidden ingredients, named up front.</li>
@@ -436,6 +445,53 @@ def free_guide():
     return "/free-guide/", page(path="/free-guide/", title=f"Free Vegan Phrase-Card Pack for {N_COUNTRIES} Countries (PDF)",
                                 description=f"Download the free pocket phrase cards: how to order vegan food in {N_COUNTRIES} countries, what to watch for, and the safest dishes.",
                                 body=body, hero=hero)
+
+
+def buy_box(where=""):
+    return f"""<aside class="buybox"><div><p class="eyebrow">Offline field guide</p><h3>Every guide in one PDF, for when you have no signal</h3>
+<p>All {N_COUNTRIES} countries and the trip-planning guides: every dish, phrase and hidden ingredient. 100 pages, {PRICE}.</p></div>
+<a class="btn" href="/field-guide/">See what's inside</a></aside>"""
+
+
+def field_guide(countries):
+    toc = "".join(f"<li>{e(cap(c['name']))}</li>" for c in countries)
+    body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / Field guide</p>
+<p class="eyebrow">{PRICE} · instant download</p>
+<h1>The Vegan Food Travel Field Guide</h1>
+<p class="lead">Everything on this site, in one 100-page PDF you can read with no signal: the vegan dishes, what to watch for and the sentence to show your server, for {N_COUNTRIES} countries.</p>
+<p><a class="btn" href="{BUY_URL}">Buy the PDF for {PRICE}</a></p>
+<h2>Why buy it if the guides are free?</h2>
+<p>The guides stay free online. The field guide is for the moments you need them most and can't load a page: a market with no signal, a long flight, a phone on roaming that costs a fortune. It's also the simplest way to support the site: it has no ads, and nobody pays to be included.</p>
+<h2>What's inside</h2>
+<ul><li>{N_COUNTRIES} country chapters: every dish with its vegan label, regions, eating out, shopping and quick answers</li>
+<li>The sentence to show your server in each local language, with pronunciation for Japanese, Greek, Thai, Hindi and Sinhala</li>
+<li>Extra phrases: no butter, no fish sauce, is there meat stock in it?</li>
+<li>How to ask for vegan food anywhere, vegan meals on flights, vegan-friendly accommodation and a packing list</li>
+<li>A5 pages that read well on a phone, and search for any dish or country</li></ul>
+<h2>Countries</h2><ol class="toc2">{toc}</ol>
+<h2>Questions</h2>
+<h3>How do I get it?</h3><p>Pay securely with Stripe. You go straight to a download page; bookmark it to download the latest edition again later. Stripe also emails you a receipt.</p>
+<h3>Will it be updated?</h3><p>Yes. When I add countries or correct a dish, the file at your download link is updated.</p>
+<h3>Something's wrong?</h3><p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and I'll sort it out.</p>
+<p><a class="btn" href="{BUY_URL}">Buy the PDF for {PRICE}</a></p>
+<p class="muted">Digital PDF for personal use. General information only: recipes vary, so always confirm ingredients locally.</p></div>"""
+    prod = {"@context": "https://schema.org", "@type": "Product", "name": "The Vegan Food Travel Field Guide (PDF)",
+            "description": f"Offline guide to vegan food in {N_COUNTRIES} countries.", "image": f"{SITE}/brand/og.png",
+            "brand": {"@type": "Brand", "name": BRAND},
+            "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": SITE + "/field-guide/"}}
+    return "/field-guide/", page(path="/field-guide/", title=f"The Vegan Food Travel Field Guide: {N_COUNTRIES} Countries Offline (PDF)",
+                                 description=f"A 100-page PDF of vegan food in {N_COUNTRIES} countries: dishes, hidden ingredients and local-language phrases, for when you have no signal. {PRICE}.",
+                                 body=body, jsonld=[prod], narrow=True)
+
+
+def field_guide_thanks():
+    body = f"""<div class="prose" style="padding:60px 0 10px"><p class="eyebrow">Thank you</p><h1>Your field guide is ready</h1>
+<p class="lead">Thank you for buying the guide and supporting the site. Download it now and save it to your phone.</p>
+<p><a class="btn" href="{EBOOK_PATH}" download>Download the PDF</a></p>
+<p class="muted">Bookmark this page to download the latest edition again. Stripe has emailed your receipt. Any problem: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p class="muted">The file is for your personal use; please don't share the link.</p></div>"""
+    return "/field-guide/thanks/", page(path="/field-guide/thanks/", title="Your field guide download",
+                                        description="Download your Vegan Food Travel Field Guide.", body=body, indexable=False, narrow=True)
 
 
 def thanks():
@@ -506,6 +562,7 @@ def terms():
     body = f"""<div class="prose" style="padding-top:40px"><h1>Terms and disclosure</h1><p class="meta">Last updated {nice_date(CONTENT_UPDATED)}</p>
 <h2>Information, not a guarantee</h2><p>Recipes change between kitchens. The guides say what is traditional and what to ask about, but always confirm ingredients where you eat, especially if you have an allergy.</p>
 <h2>Independence</h2><p>Nobody pays to be included or to be ranked. Some links may be affiliate links, which earn a small commission at no cost to you. They are marked, and they never decide what is recommended.</p>
+<h2>Paid products</h2><p>The Field Guide is a digital PDF for your personal use, sold through Stripe. Please don't share or resell the file. If there's a problem with your purchase, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Photos</h2><p>Photos are free-licensed from Wikimedia Commons under the licences shown beside each one, resized for the web. See <a href="/photo-credits/">photo credits</a>.</p>
 <h2>Copyright</h2><p>Text © {YEAR} {BRAND}. Phrase cards may be printed and shared for personal use.</p>
 <h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""
@@ -530,6 +587,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /thanks/
+Disallow: /field-guide/thanks/
+Disallow: /files/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -557,6 +616,9 @@ HEADERS = """/*
   Cache-Control: public, max-age=31536000, immutable
 /brand/*
   Cache-Control: public, max-age=604800
+/files/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
 """
 
 
@@ -583,6 +645,7 @@ def guide_page(g, guides, countries):
 <p class="lead">{e(g['lead'])}</p>
 {secs}
 <h2 id="quick-answers">Quick answers</h2><div class="faq">{faqs}</div>
+{buy_box()}
 <h2>More trip planning</h2><ul>{guide_links(guides, g['slug'])}<li><a href="/#countries">Country guides: vegan food in {N_COUNTRIES} countries</a></li></ul></div>
 {cta_block(path)}"""
     article = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"][0].upper() + g["h1"][1:], "description": g["description"],
@@ -604,13 +667,13 @@ def build():
     global GUIDE_LIST
     GUIDE_LIST = guides
     pages = [home(countries), about(), phrase_cards(countries), free_guide(), thanks(), unsubscribed(),
-             contact(), privacy(), terms(), photo_credits()] + [country_page(c, countries, i) for i, c in enumerate(countries)] + \
+             contact(), privacy(), terms(), photo_credits(), field_guide(countries), field_guide_thanks()] + [country_page(c, countries, i) for i, c in enumerate(countries)] + \
             [guide_page(g, guides, countries) for g in guides]
     for path, content in pages:
         target = OUT / "index.html" if path == "/" else OUT / path.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content)
-    indexable = ["/", "/about/", "/phrase-cards/", "/free-guide/", "/contact/", "/privacy/", "/terms/"] + \
+    indexable = ["/", "/about/", "/phrase-cards/", "/free-guide/", "/field-guide/", "/contact/", "/privacy/", "/terms/"] + \
                 [country_path(c) for c in countries if c["verified"]] + [f"/{g['slug']}/" for g in guides]
     sm = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{CONTENT_UPDATED}</lastmod></url>" for p in indexable)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
