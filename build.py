@@ -152,6 +152,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,42,34,.08),
 .founder img.face{border-radius:50%;object-fit:cover;flex:none;box-shadow:var(--shadow)}
 figure.portrait{float:right;width:min(300px,40%);margin:6px 0 18px 26px}figure.portrait img{width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
 @media (max-width:600px){figure.portrait{float:none;width:100%;margin:10px 0 18px}}
+.small-note{font-size:14px;margin-top:-14px}
 .buybox{display:flex;gap:22px;align-items:center;justify-content:space-between;background:#F1EFE6;border:1px solid rgba(47,107,69,.18);border-radius:18px;padding:20px 24px;margin:30px 0}
 .buybox h3{margin:2px 0 6px;font-size:20px}.buybox p{margin:0}.buybox .btn{flex:none}
 @media (max-width:640px){.buybox{flex-direction:column;align-items:flex-start}}
@@ -363,6 +364,7 @@ def country_page(c, countries, i):
 {shop_html}
 {phr_html}
 {faq_html}
+{book_block(c, path)}
 {buy_box()}
 <h2 id="plan">Plan your trip to {e(name)}</h2>
 <ul>{guide_links(GUIDE_LIST)}</ul>
@@ -445,6 +447,24 @@ def free_guide():
     return "/free-guide/", page(path="/free-guide/", title=f"Free Vegan Phrase-Card Pack for {N_COUNTRIES} Countries (PDF)",
                                 description=f"Download the free pocket phrase cards: how to order vegan food in {N_COUNTRIES} countries, what to watch for, and the safest dishes.",
                                 body=body, hero=hero)
+
+
+def go(brand, url, frm):
+    from urllib.parse import quote
+    return f"/go/{brand}?u={quote(url, safe='')}&amp;from={quote(frm, safe='/')}"
+
+
+AFF_NOTE = '<p class="muted small-note">Partner links: if you book, I may earn a small commission at no extra cost to you. It never decides what I recommend.</p>'
+
+
+def book_block(c, path):
+    from urllib.parse import quote_plus
+    city = c["book_city"]
+    tours = go("gyg", f"https://www.getyourguide.com/s/?q={quote_plus('vegan ' + city)}", path)
+    stays = go("booking", f"https://www.booking.com/searchresults.html?ss={quote_plus(city)}", path)
+    return f"""<h2 id="book">Book your trip</h2><ul class="plan">
+<li><a href="{tours}" rel="sponsored nofollow"><b>Vegan food tours and cooking classes in {e(city)}</b><span>Learn the local dishes from people who cook them. Check the listing says vegan, not just vegetarian.</span></a></li>
+<li><a href="{stays}" rel="sponsored nofollow"><b>Places to stay in {e(city)}</b><span>Use the kitchen filter: a fridge and a stove make eating vegan easier.</span></a></li></ul>{AFF_NOTE}"""
 
 
 def buy_box(where=""):
@@ -589,6 +609,7 @@ Disallow: /api/
 Disallow: /thanks/
 Disallow: /field-guide/thanks/
 Disallow: /files/
+Disallow: /go/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -633,6 +654,14 @@ def guide_links(guides, exclude=""):
     return "".join(f'<li><a href="/{g["slug"]}/">{e(g["h1"][0].upper() + g["h1"][1:])}</a></li>' for g in guides if g["slug"] != exclude)
 
 
+def partner_html(g, path):
+    links = g.get("partners", [])
+    if not links:
+        return ""
+    items = "".join(f'<li><a href="{go(b, u, path)}" rel="sponsored nofollow"><b>{e(t)}</b><span>{e(d)}</span></a></li>' for b, u, t, d in links)
+    return f'<h2>Useful links</h2><ul class="plan">{items}</ul>{AFF_NOTE}'
+
+
 def guide_page(g, guides, countries):
     words = "<table class=\"phrases\"><thead><tr><th>Country</th><th>The word for vegan</th></tr></thead><tbody>" + "".join(
         f'<tr><td><a href="{country_path(c)}">{e(cap(c["name"]))}</a></td><td>{e(c["word"])}</td></tr>' for c in countries) + "</tbody></table>"
@@ -644,6 +673,7 @@ def guide_page(g, guides, countries):
 <p class="meta">By <a href="/about/">{AUTHOR}</a> · Updated {nice_date(g.get('updated', CONTENT_UPDATED))}</p>
 <p class="lead">{e(g['lead'])}</p>
 {secs}
+{partner_html(g, path)}
 <h2 id="quick-answers">Quick answers</h2><div class="faq">{faqs}</div>
 {buy_box()}
 <h2>More trip planning</h2><ul>{guide_links(guides, g['slug'])}<li><a href="/#countries">Country guides: vegan food in {N_COUNTRIES} countries</a></li></ul></div>

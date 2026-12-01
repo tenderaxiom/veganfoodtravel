@@ -1,0 +1,10 @@
+{
+  "_readme": "Paste your Travelpayouts partner ID into 'marker', and each brand's Travelpayouts program ID into 'tp_program' (Travelpayouts > Programs > the brand > Tools > Link generator shows p=NNNN). Push, and every /go/ link starts earning. Leave blank and links still work, just without commission.",
+  "marker": "",
+  "brands": {
+    "gyg": {"name": "GetYourGuide", "tp_program": "", "hosts": ["www.getyourguide.com"]},
+    "klook": {"name": "Klook", "tp_program": "", "hosts": ["www.klook.com"]},
+    "booking": {"name": "Booking.com", "tp_program": "", "hosts": ["www.booking.com"]},
+    "airalo": {"name": "Airalo", "tp_program": "", "hosts": ["www.airalo.com"]}
+  }
+}

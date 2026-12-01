@@ -249,7 +249,8 @@
         "q": "Is French wine vegan?",
         "a": "Not always. Many wines are fined with egg white, milk protein or gelatin. Wines labelled 'vin végan' are not."
       }
-    ]
+    ],
+    "book_city": "Paris"
   },
   {
     "slug": "spain",
@@ -483,7 +484,8 @@
         "q": "Is it easy to be vegan in Spain?",
         "a": "Easy in Barcelona, Madrid, Valencia and Seville. In small towns, tapas bars always have a few vegetable dishes, but you'll need to ask about ham and stock."
       }
-    ]
+    ],
+    "book_city": "Barcelona"
   },
   {
     "slug": "united-states",
@@ -707,7 +709,8 @@
         "q": "Is a plant-based burger always vegan?",
         "a": "The patty is, but the bun may contain milk or egg, and cheese and mayo are often added. Ask for it vegan."
       }
-    ]
+    ],
+    "book_city": "New York"
   },
   {
     "slug": "italy",
@@ -951,7 +954,8 @@
         "q": "Is gelato vegan?",
         "a": "Milk-based gelato isn't, but fruit sorbets and granita usually are, and many gelaterie mark vegan flavours."
       }
-    ]
+    ],
+    "book_city": "Rome"
   },
   {
     "slug": "turkey",
@@ -1196,7 +1200,8 @@
         "q": "What does zeytinyağlı mean?",
         "a": "Cooked in olive oil. These dishes are usually served cold and are usually meat-free."
       }
-    ]
+    ],
+    "book_city": "Istanbul"
   },
   {
     "slug": "mexico",
@@ -1429,7 +1434,8 @@
         "q": "Is guacamole vegan?",
         "a": "Yes: avocado, onion, chilli, lime, coriander and salt."
       }
-    ]
+    ],
+    "book_city": "Mexico City"
   },
   {
     "slug": "united-kingdom",
@@ -1670,7 +1676,8 @@
         "q": "Is British beer vegan?",
         "a": "Many beers are, but some cask ales are fined with isinglass, which comes from fish. Ask at the bar."
       }
-    ]
+    ],
+    "book_city": "London"
   },
   {
     "slug": "germany",
@@ -1898,7 +1905,8 @@
         "q": "Is German potato salad vegan?",
         "a": "Sometimes. The southern vinegar style can be, but it's often made with meat stock or bacon. Northern versions usually use mayonnaise."
       }
-    ]
+    ],
+    "book_city": "Berlin"
   },
   {
     "slug": "japan",
@@ -2136,7 +2144,8 @@
         "q": "Is tofu in Japan vegan?",
         "a": "Tofu itself is. Dishes made with it are often topped with bonito flakes or cooked in fish dashi."
       }
-    ]
+    ],
+    "book_city": "Tokyo"
   },
   {
     "slug": "greece",
@@ -2375,7 +2384,8 @@
         "q": "Are dolmades vegan?",
         "a": "The cold rice-filled vine leaves usually are. Hot dolmades are usually filled with meat and served with egg-lemon sauce."
       }
-    ]
+    ],
+    "book_city": "Athens"
   },
   {
     "slug": "thailand",
@@ -2588,7 +2598,8 @@
         "q": "Is mango sticky rice vegan?",
         "a": "Usually. It's sticky rice, mango and coconut cream."
       }
-    ]
+    ],
+    "book_city": "Chiang Mai"
   },
   {
     "slug": "sri-lanka",
@@ -2806,7 +2817,8 @@
         "q": "Is Sri Lankan dhal vegan?",
         "a": "Usually. It's made with coconut milk rather than butter or ghee."
       }
-    ]
+    ],
+    "book_city": "Colombo"
   },
   {
     "slug": "india",
@@ -3030,7 +3042,8 @@
         "q": "What does 'pure veg' mean in India?",
         "a": "No meat, fish or eggs. Dairy is still common, so ask."
       }
-    ]
+    ],
+    "book_city": "Delhi"
   },
   {
     "slug": "portugal",
@@ -3230,7 +3243,8 @@
         "q": "Are pastéis de nata vegan?",
         "a": "No, they're made with egg yolks and milk. Vegan bakeries in Lisbon and Porto make plant-based versions."
       }
-    ]
+    ],
+    "book_city": "Lisbon"
   },
   {
     "slug": "vietnam",
@@ -3431,7 +3445,8 @@
         "q": "Is pho vegan?",
         "a": "Standard pho uses beef or chicken broth. Chay restaurants serve phở chay with vegetable broth."
       }
-    ]
+    ],
+    "book_city": "Hoi An"
   },
   {
     "slug": "indonesia",
@@ -3631,7 +3646,8 @@
         "q": "Is tempeh vegan?",
         "a": "Yes. It's fermented soybeans."
       }
-    ]
+    ],
+    "book_city": "Ubud"
   },
   {
     "slug": "australia",
@@ -3810,7 +3826,8 @@
         "q": "Can I bring food into Australia?",
         "a": "You must declare all food when you arrive. Fresh fruit and vegetables are usually not allowed."
       }
-    ]
+    ],
+    "book_city": "Melbourne"
   },
   {
     "slug": "new-zealand",
@@ -3983,6 +4000,7 @@
         "q": "Are New Zealand bakery pies vegan?",
         "a": "Traditional pies have meat and butter pastry, but many bakeries now sell vegan pies. Ask."
       }
-    ]
+    ],
+    "book_city": "Auckland"
   }
 ]

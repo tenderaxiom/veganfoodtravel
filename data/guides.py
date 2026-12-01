@@ -103,6 +103,9 @@ GUIDES = [
             ("Retreats, farm stays and long stays",
              "<p>Farm stays and small guesthouses will often cook for you if you tell them in advance. For longer stays, a monthly apartment near a market is usually cheaper and easier than eating out every meal.</p>"),
         ],
+        "partners": [
+            ("booking", "https://www.booking.com/", "Search stays with a kitchen", "Booking.com lets you filter for a kitchen or kitchenette, and search reviews for 'vegan'."),
+        ],
         "faqs": [
             ("Are hotel breakfasts vegan?", "Usually only partly. Expect fruit, bread and jam; ask about plant milk and anything hot. If it's unclear, book without breakfast."),
             ("What's the best type of accommodation for vegans?", "Anywhere with a kitchen or at least a fridge, close to a market or supermarket."),
@@ -127,6 +130,9 @@ GUIDES = [
              "<p>Many countries restrict food you can bring in. New Zealand and Australia are among the strictest: you must declare all food when you arrive, and fresh fruit and vegetables are usually not allowed. Finish or bin fresh food before you land, and keep packaged snacks sealed and labelled.</p>"),
             ("What not to bother packing",
              "<p>Big bags of food from home. In most countries supermarkets sell bread, beans, nuts, fruit and plant milk, and the local food is the point of going.</p>"),
+        ],
+        "partners": [
+            ("airalo", "https://www.airalo.com/", "A travel eSIM for data on arrival", "Mobile data from the moment you land makes it easy to translate a menu, check an ingredient or find a vegan place nearby."),
         ],
         "faqs": [
             ("Can I bring vegan snacks through airport security?", "Solid foods are generally fine. Spreads, hummus and drinks count as liquids in hand luggage in many countries."),
