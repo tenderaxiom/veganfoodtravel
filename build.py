@@ -30,7 +30,7 @@ VEGAN_SINCE = 2015
 TODAY = date.today().isoformat()
 # Date the content last really changed. Bump it (or set "updated" on a country) when you edit content,
 # so "Updated" dates and the sitemap stay honest instead of changing on every rebuild.
-CONTENT_UPDATED = "2026-11-22"
+CONTENT_UPDATED = "2026-12-01"
 
 
 def nice_date(iso):
@@ -235,6 +235,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script data-cfasync="false">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrldco.com/NjA5NDcy.js?t=609472";document.head.appendChild(s);}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
@@ -264,6 +265,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 <div><h2>About</h2><ul><li><a href="/about/">About &amp; how I check</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms &amp; disclosure</a></li><li><a href="/photo-credits/">Photo credits</a></li></ul></div>
 </div><p class="fine">© {YEAR} {BRAND}. Nobody pays to be included. Photos are free-licensed from Wikimedia Commons and credited on each page.</p></div></footer>
 {ERRORS_JS}
+<script>document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a[data-aff]");if(a&&navigator.sendBeacon){{navigator.sendBeacon("/api/click",new URLSearchParams({{brand:a.getAttribute("data-aff"),from:location.pathname}}));}}}},true);</script>
 </body>
 </html>
 """
@@ -450,8 +452,9 @@ def free_guide():
 
 
 def go(brand, url, frm):
-    from urllib.parse import quote
-    return f"/go/{brand}?u={quote(url, safe='')}&amp;from={quote(frm, safe='/')}"
+    # Direct link to the brand so Travelpayouts Drive can turn it into a commission link; data-aff logs the click.
+    return f'{e(url)}" data-aff="{brand}'
+
 
 
 AFF_NOTE = '<p class="muted small-note">Partner links: if you book, I may earn a small commission at no extra cost to you. It never decides what I recommend.</p>'
@@ -573,7 +576,7 @@ def privacy():
 <li>Every email has a one-click unsubscribe link. You can also email <a href="mailto:{EMAIL}">{EMAIL}</a> to have your details deleted.</li>
 <li>Signups are stored in a Cloudflare D1 database. Emails are sent through Resend, an email delivery provider that processes your address only to deliver them.</li></ul>
 <h2>Analytics</h2><p>The site uses Cloudflare Web Analytics, which counts visits without cookies and without tracking you across sites.</p>
-<h2>Cookies</h2><p>The site sets no cookies.</p>
+<h2>Cookies and partner links</h2><p>The site itself sets no cookies. Pages load a script from Travelpayouts, the affiliate network I use, which turns links to booking sites such as GetYourGuide and Booking.com into partner links. When you click one, Travelpayouts and the booking site may use cookies to record that the booking came from this site, so I can earn a commission at no cost to you. The site also counts partner-link clicks (which page, which brand), without any personal details.</p>
 <h2>Your rights</h2><p>You can ask to see, correct or delete your information at any time by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are in New Zealand, the Privacy Act 2020 applies; in the UK or EU, the GDPR. You can complain to your local privacy regulator.</p></div>"""
     return "/privacy/", page(path="/privacy/", title="Privacy Policy", description=f"How {BRAND} handles your information.", body=body, narrow=True)
 
@@ -632,7 +635,7 @@ HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://emrldco.com https://*.emrldco.com; connect-src 'self' https://cloudflareinsights.com https://emrldco.com https://*.emrldco.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 /img/*
   Cache-Control: public, max-age=31536000, immutable
 /brand/*
