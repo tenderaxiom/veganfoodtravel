@@ -463,10 +463,11 @@ AFF_NOTE = '<p class="muted small-note">Partner links: if you book, I may earn a
 def book_block(c, path):
     from urllib.parse import quote_plus
     city = c["book_city"]
-    tours = go("gyg", f"https://www.getyourguide.com/s/?q={quote_plus('vegan ' + city)}", path)
+    # Klook is active on Travelpayouts; GetYourGuide needs 3 months of traffic first (re-apply then).
+    tours = go("klook", f"https://www.klook.com/en-US/search/result/?query={quote_plus('cooking class ' + city)}", path)
     stays = go("booking", f"https://www.booking.com/searchresults.html?ss={quote_plus(city)}", path)
     return f"""<h2 id="book">Book your trip</h2><ul class="plan">
-<li><a href="{tours}" rel="sponsored nofollow"><b>Vegan food tours and cooking classes in {e(city)}</b><span>Learn the local dishes from people who cook them. Check the listing says vegan, not just vegetarian.</span></a></li>
+<li><a href="{tours}" rel="sponsored nofollow"><b>Cooking classes in {e(city)}</b><span>Learn the local dishes from people who cook them. Many classes can be made vegan: check the listing or ask before you book.</span></a></li>
 <li><a href="{stays}" rel="sponsored nofollow"><b>Places to stay in {e(city)}</b><span>Use the kitchen filter: a fridge and a stove make eating vegan easier.</span></a></li></ul>{AFF_NOTE}"""
 
 
