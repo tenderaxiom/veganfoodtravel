@@ -721,5 +721,16 @@ def build():
     print(f"Built {len(pages)} pages; {len(indexable)} indexable; {n_img} photos; {sum(not c['verified'] for c in countries)} draft guides hidden.")
 
 
+def write_welcome_template():
+    """Welcome email 1 as JSON with a __TOKEN__ placeholder, sent instantly by functions/api/subscribe.js."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("emails", Path(__file__).resolve().parent / "scripts" / "emails.py")
+    em = importlib.util.module_from_spec(spec); spec.loader.exec_module(em)
+    out = Path(__file__).resolve().parent / "functions" / "lib" / "welcome1.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(em.welcome(1, "__TOKEN__"), ensure_ascii=False, indent=1))
+
+
 if __name__ == "__main__":
+    write_welcome_template()
     build()
