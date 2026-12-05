@@ -20,6 +20,10 @@ BUY_URL = "https://buy.stripe.com/aFa6oH0LJ5GL1Iy4nI0sU08"
 EBOOK_PATH = "/files/f7c2a9e41b6d4e08a3c5/vegan-food-travel-field-guide.pdf"
 PRICE = "US$9"
 N_COUNTRIES = 0
+REFUND_DAYS = 14  # Field Guide money-back window (stated on /field-guide/ and /terms/)
+# Digital download: delivered instantly by link, free, anywhere. Google needs explicit countries.
+SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "NZ", "IE", "DE", "FR", "NL", "ES", "IT", "PT", "SE", "NO", "DK", "CH", "AT", "BE",
+                  "FI", "JP", "SG", "IN", "LK", "TH", "MX", "BR", "ZA", "AE", "IL", "HK"]
 N_LANGS = 0
 BRAND = "Vegan Food Travel"
 TAGLINE = "Eat like a local. Stay vegan."
@@ -496,13 +500,28 @@ def field_guide(countries):
 <h2>Questions</h2>
 <h3>How do I get it?</h3><p>Pay securely with Stripe. You go straight to a download page; bookmark it to download the latest edition again later. Stripe also emails you a receipt.</p>
 <h3>Will it be updated?</h3><p>Yes. When I add countries or correct a dish, the file at your download link is updated.</p>
+<h3>What if it isn't for me?</h3><p>Email within {REFUND_DAYS} days of buying and you get a full refund. No need to send anything back.</p>
 <h3>Something's wrong?</h3><p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and I'll sort it out.</p>
 <p><a class="btn" href="{BUY_URL}">Buy the PDF for {PRICE}</a></p>
 <p class="muted">Digital PDF for personal use. General information only: recipes vary, so always confirm ingredients locally.</p></div>"""
     prod = {"@context": "https://schema.org", "@type": "Product", "name": "The Vegan Food Travel Field Guide (PDF)",
             "description": f"Offline guide to vegan food in {N_COUNTRIES} countries.", "image": f"{SITE}/brand/og.png",
             "brand": {"@type": "Brand", "name": BRAND},
-            "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": SITE + "/field-guide/"}}
+            "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": SITE + "/field-guide/",
+                       "itemCondition": "https://schema.org/NewCondition",
+                       "shippingDetails": {"@type": "OfferShippingDetails",
+                                           "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"},
+                                           "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": c} for c in SHIP_COUNTRIES],
+                                           "deliveryTime": {"@type": "ShippingDeliveryTime",
+                                                            "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                                                            "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}},
+                       "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
+                                                   "applicableCountry": SHIP_COUNTRIES,
+                                                   "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                                   "merchantReturnDays": REFUND_DAYS,
+                                                   "returnFees": "https://schema.org/FreeReturn",
+                                                   "refundType": "https://schema.org/FullRefund",
+                                                   "merchantReturnLink": SITE + "/terms/#refunds"}}}
     return "/field-guide/", page(path="/field-guide/", title=f"The Vegan Food Travel Field Guide: {N_COUNTRIES} Countries Offline (PDF)",
                                  description=f"A 100-page PDF of vegan food in {N_COUNTRIES} countries: dishes, hidden ingredients and local-language phrases, for when you have no signal. {PRICE}.",
                                  body=body, jsonld=[prod], narrow=True)
@@ -587,6 +606,7 @@ def terms():
 <h2>Information, not a guarantee</h2><p>Recipes change between kitchens. The guides say what is traditional and what to ask about, but always confirm ingredients where you eat, especially if you have an allergy.</p>
 <h2>Independence</h2><p>Nobody pays to be included or to be ranked. Some links may be affiliate links, which earn a small commission at no cost to you. They are marked, and they never decide what is recommended.</p>
 <h2>Paid products</h2><p>The Field Guide is a digital PDF for your personal use, sold through Stripe. Please don't share or resell the file. If there's a problem with your purchase, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h2 id="refunds">Refunds</h2><p>If the Field Guide isn't useful to you, email <a href="mailto:{EMAIL}">{EMAIL}</a> within {REFUND_DAYS} days of buying and you get a full refund to your original payment method. You don't need to return anything; please delete the file. There is nothing to ship: the PDF is a download, delivered instantly at no cost.</p>
 <h2>Photos</h2><p>Photos are free-licensed from Wikimedia Commons under the licences shown beside each one, resized for the web. See <a href="/photo-credits/">photo credits</a>.</p>
 <h2>Copyright</h2><p>Text © {YEAR} {BRAND}. Phrase cards may be printed and shared for personal use.</p>
 <h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""
@@ -614,6 +634,7 @@ Disallow: /thanks/
 Disallow: /field-guide/thanks/
 Disallow: /files/
 Disallow: /go/
+Disallow: /cdn-cgi/
 
 User-agent: OAI-SearchBot
 Allow: /
