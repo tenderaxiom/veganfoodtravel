@@ -109,15 +109,69 @@ def welcome(step, token):
                   p("If you'd rather not, the unsubscribe link is at the bottom of every email. No hard feelings."),
                   btn("Browse all the country guides", f"{SITE}/#countries"),
                   p("Richard"),
-                  p("P.S. If you'd like every guide offline for when you have no signal, there's a 100-page PDF field guide for US$9. Buying it helps keep the guides free: " + SITE + "/field-guide/")]
+                  p("P.S. If you'd like every guide offline for when you have no signal, there's an offline PDF field guide for US$9. Buying it helps keep the guides free: " + SITE + "/field-guide/")]
     return wrap(s, pre, blocks, token)
 
 
-def weekly(week, token):
+LOG = ROOT / "data/weekly_log.json"
+
+
+def load_log():
+    return json.loads(LOG.read_text()) if LOG.exists() else []
+
+
+def week_label(week, year=None):
+    import datetime
+    year = year or datetime.date.today().isocalendar()[0]
+    return f"{year}-W{week:02d}"
+
+
+def pick(week, year=None):
+    """This week's (country, dish). Uses data/weekly_log.json when the week is logged, so the email,
+    the blog post and the archive always match; otherwise rotates through the countries, skipping
+    any country and dish already featured."""
     cs = countries()
+    label = week_label(week, year)
+    log = load_log()
+    for row in log:
+        if row["week"] == label:
+            c = next(x for x in cs if x["slug"] == row["country"])
+            d = next(x for x in c["dishes"] + c.get("more_dishes", []) if x["name"] == row["dish"])
+            return c, d
+    used = {(r["country"], r["dish"]) for r in log}
+    for step in range(len(cs)):
+        c = cs[(week + step) % len(cs)]
+        good = [d for d in c["dishes"] if d["status"] in ("vegan", "usually")]
+        for k in range(len(good)):
+            d = good[((week // len(cs)) + k) % len(good)]
+            if (c["slug"], d["name"]) not in used:
+                return c, d
     c = cs[week % len(cs)]
     good = [d for d in c["dishes"] if d["status"] in ("vegan", "usually")]
-    d = good[(week // len(cs)) % len(good)]
+    return c, good[0]
+
+
+def log_week(today=None):
+    """Append this ISO week's pick to the log (run on Sunday before the email). Returns the row."""
+    import datetime
+    today = today or datetime.date.today()
+    y, w, wd = today.isocalendar()
+    label = week_label(w, y)
+    log = load_log()
+    for row in log:
+        if row["week"] == label:
+            return row
+    c, d = pick(w, y)
+    sunday = today + datetime.timedelta(days=7 - wd)
+    row = {"week": label, "date": sunday.isoformat(), "country": c["slug"], "dish": d["name"]}
+    log.append(row)
+    LOG.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n")
+    return row
+
+
+def weekly(week, token):
+    c, d = pick(week)
+    cs = countries()
     name = cap(c["name"])
     s = f"Vegan in {c.get('short', c['name']).replace('the ', '')}: {d['name']}"
     pre = f"One dish, one phrase, one thing to watch for in {name}."
@@ -134,6 +188,9 @@ def weekly(week, token):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "logweek":
+        print(json.dumps(log_week(), ensure_ascii=False))
+        sys.exit(0)
     kind, n, tok = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     out = welcome(n, tok) if kind == "welcome" else weekly(n, tok)
     print(json.dumps(out, ensure_ascii=False))

@@ -17,6 +17,8 @@ jobs:
       - run: pip install pillow
       - name: Download, compress and credit photos
         run: python scripts/fetch_photos.py
+      - name: Make Pinterest images for pages with new photos
+        run: python scripts/make_pins.py
       - name: Commit photos
         run: |
           git config user.name "Vegan Food Travel bot"

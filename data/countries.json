@@ -2599,7 +2599,8 @@
         "a": "Usually. It's sticky rice, mango and coconut cream."
       }
     ],
-    "book_city": "Chiang Mai"
+    "book_city": "Chiang Mai",
+    "top20": true
   },
   {
     "slug": "sri-lanka",
@@ -3043,7 +3044,8 @@
         "a": "No meat, fish or eggs. Dairy is still common, so ask."
       }
     ],
-    "book_city": "Delhi"
+    "book_city": "Delhi",
+    "top20": true
   },
   {
     "slug": "portugal",
@@ -3244,7 +3246,8 @@
         "a": "No, they're made with egg yolks and milk. Vegan bakeries in Lisbon and Porto make plant-based versions."
       }
     ],
-    "book_city": "Lisbon"
+    "book_city": "Lisbon",
+    "top20": true
   },
   {
     "slug": "vietnam",
@@ -4002,5 +4005,1400 @@
       }
     ],
     "book_city": "Auckland"
+  },
+  {
+    "slug": "china",
+    "name": "China",
+    "flag": "CN",
+    "verified": true,
+    "top20": true,
+    "ease": "Medium: easiest at Buddhist restaurants",
+    "summary": "China has one of the world's oldest plant-based traditions: Buddhist temple cooking (素菜, sù cài) uses no animal products at all, and vegetarian restaurants cluster near temples. Everyday cooking is built on tofu, vegetables and noodles, but lard, chicken stock and oyster sauce are common, and a little minced pork is often added for flavour, so ask every time.",
+    "word": "纯素 (chún sù, vegan); 素食 (sùshí, vegetarian)",
+    "first_dish": "Dry-fried green beans in Sichuan, without the pork",
+    "phrase_lang": "Mandarin Chinese",
+    "phrase": "我吃纯素。我不吃肉、鱼、海鲜、鸡蛋、牛奶和蜂蜜，也请不要放猪油、鸡汤、鸡精或蚝油。",
+    "phrase_roman": "Wǒ chī chún sù. Wǒ bù chī ròu, yú, hǎixiān, jīdàn, niúnǎi hé fēngmì, yě qǐng bú yào fàng zhūyóu, jītāng, jījīng huò háoyóu.",
+    "watch": [
+      "Lard (猪油, zhūyóu) in stir-fries and pastries",
+      "Chicken stock (鸡汤) or chicken powder (鸡精) in soups and sauces",
+      "Oyster sauce (蚝油) in vegetable dishes",
+      "Minced pork added to tofu and aubergine dishes",
+      "Egg in fried rice, noodles and dumplings"
+    ],
+    "dishes": [
+      {
+        "name": "Buddhist temple food",
+        "local": "素斋 (sùzhāi)",
+        "status": "vegan",
+        "note": "Temple restaurants serve fully plant-based meals, often with mock meats made from tofu and wheat gluten, and usually no garlic or onion."
+      },
+      {
+        "name": "Dry-fried green beans",
+        "local": "干煸四季豆 (gānbiān sìjìdòu)",
+        "status": "ask",
+        "note": "Sichuan green beans wok-fried until blistered. Usually tossed with minced pork: ask for no meat (不要肉)."
+      },
+      {
+        "name": "Fish-fragrant aubergine",
+        "local": "鱼香茄子 (yúxiāng qiézi)",
+        "status": "ask",
+        "note": "There is no fish in it: the sauce is chilli, garlic, ginger and vinegar. Often made with minced pork, so ask for it without."
+      },
+      {
+        "name": "Stir-fried seasonal greens",
+        "local": "清炒时蔬 (qīngchǎo shíshū)",
+        "status": "usually",
+        "note": "Greens wok-fried with garlic. Check they're cooked in vegetable oil, not lard."
+      },
+      {
+        "name": "Earth's three treasures",
+        "local": "地三鲜 (dì sān xiān)",
+        "status": "usually",
+        "note": "Potato, aubergine and green pepper in a garlicky soy glaze, from the north-east. Check for oyster sauce."
+      },
+      {
+        "name": "Mapo tofu",
+        "local": "麻婆豆腐 (mápó dòufu)",
+        "status": "no",
+        "note": "Silken tofu in chilli-bean sauce, traditionally with minced beef or pork. Ask for the vegetarian version (素麻婆豆腐)."
+      }
+    ],
+    "more_dishes": [
+      {
+        "group": "Main dishes",
+        "name": "Hot and sour shredded potato",
+        "local": "酸辣土豆丝 (suānlà tǔdòu sī)",
+        "status": "usually",
+        "note": "Shredded potato stir-fried with vinegar and chilli. Check for lard."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Tiger-skin peppers",
+        "local": "虎皮青椒 (hǔpí qīngjiāo)",
+        "status": "usually",
+        "note": "Blistered green peppers in black vinegar and soy sauce."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Home-style tofu",
+        "local": "家常豆腐 (jiācháng dòufu)",
+        "status": "ask",
+        "note": "Fried tofu with vegetables in a chilli sauce, often with slices of pork."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Smashed cucumber salad",
+        "local": "拍黄瓜 (pāi huángguā)",
+        "status": "usually",
+        "note": "Cucumber with garlic, vinegar and sesame oil. Some kitchens add chicken powder."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Cold skin noodles",
+        "local": "凉皮 (liángpí)",
+        "status": "usually",
+        "note": "Chewy wheat or rice noodles with chilli oil, vinegar and cucumber, a Xi'an favourite."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Vegetable steamed buns",
+        "local": "素包子 (sù bāozi)",
+        "status": "usually",
+        "note": "Buns filled with greens, mushrooms and tofu. Some fillings include egg."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Vegetable dumplings",
+        "local": "素饺子 (sù jiǎozi)",
+        "status": "ask",
+        "note": "Many vegetable fillings include egg. Ask for 纯素 (completely vegan)."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Scallion pancake",
+        "local": "葱油饼 (cōngyóubǐng)",
+        "status": "usually",
+        "note": "Flaky flatbread with spring onion. Some street stalls use lard."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Soy milk and fried dough sticks",
+        "local": "豆浆油条 (dòujiāng yóutiáo)",
+        "status": "usually",
+        "note": "The classic breakfast. Fresh soy milk is vegan; a few vendors add egg to the dough or fry in lard."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Mooncakes",
+        "local": "月饼 (yuèbing)",
+        "status": "ask",
+        "note": "Lotus-seed and red-bean fillings are plant-based, but many pastries use lard or an egg wash."
+      },
+      {
+        "group": "Drinks",
+        "name": "Tea",
+        "local": "茶 (chá)",
+        "status": "vegan",
+        "note": "Green, oolong and jasmine tea come everywhere, without milk."
+      }
+    ],
+    "regions": [
+      {
+        "region": "Beijing and the north",
+        "text": "Wheat country: noodles, dumplings and flatbreads. Buddhist vegetarian restaurants near the big temples are the easiest choice."
+      },
+      {
+        "region": "Sichuan and Chongqing",
+        "text": "Bold, numbing chilli cooking with plenty of vegetables and tofu, but minced pork goes into many dishes. Say 不要肉 (no meat) every time."
+      },
+      {
+        "region": "Shanghai and the east",
+        "text": "Sweeter cooking with lots of tofu, greens and mushrooms. Shanghai has many vegetarian restaurants and a growing vegan café scene."
+      },
+      {
+        "region": "Guangdong and the south",
+        "text": "Cantonese cooking uses oyster sauce and stock widely. Dim sum menus have a few vegetable items; ask about egg and lard."
+      }
+    ],
+    "eating_out": [
+      "Look for 素食 (vegetarian) or 素菜馆 (vegetarian restaurant) on signs, often near Buddhist temples.",
+      "我吃素 (wǒ chī sù) means 'I'm vegetarian'. Add 不要鸡蛋和牛奶 (no egg or milk) to make it vegan.",
+      "Restaurants often add a little minced pork to vegetable dishes. 不要肉 (bú yào ròu) means 'no meat'.",
+      "On the 1st and 15th of each lunar month many Buddhists eat vegetarian, and temple restaurants are at their busiest.",
+      "Mobile payment (Alipay or WeChat Pay) is used almost everywhere; set it up before you arrive."
+    ],
+    "shopping": [
+      "Supermarkets sell tofu in many forms, fresh soy milk, noodles, mushrooms and seasonal vegetables.",
+      "Bakeries usually use butter, milk and egg. Fruit stalls and markets are the easy snack."
+    ],
+    "phrases": [
+      {
+        "en": "No meat, please.",
+        "local": "不要肉。",
+        "roman": "Bú yào ròu."
+      },
+      {
+        "en": "No lard, please.",
+        "local": "请不要放猪油。",
+        "roman": "Qǐng bú yào fàng zhūyóu."
+      },
+      {
+        "en": "No egg, please.",
+        "local": "不要鸡蛋。",
+        "roman": "Bú yào jīdàn."
+      },
+      {
+        "en": "No chicken stock or chicken powder.",
+        "local": "不要鸡汤和鸡精。",
+        "roman": "Bú yào jītāng hé jījīng."
+      },
+      {
+        "en": "Is this vegetarian?",
+        "local": "这个是素的吗？",
+        "roman": "Zhège shì sù de ma?"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is China good for vegans?",
+        "a": "Yes, if you know where to look. Buddhist vegetarian restaurants are fully plant-based, and tofu and vegetable dishes are everywhere. In ordinary restaurants, ask for no meat, lard or chicken stock."
+      },
+      {
+        "q": "What does 素 mean on a menu?",
+        "a": "素 (sù) means vegetarian or plain. 素菜 are vegetable dishes and 纯素 means completely vegan, with no egg or dairy."
+      },
+      {
+        "q": "Is mapo tofu vegan?",
+        "a": "Not as standard: it's made with minced beef or pork. Many restaurants make a vegetarian version if you ask."
+      }
+    ],
+    "book_city": "Chengdu",
+    "rank": null,
+    "arrivals_m": null
+  },
+  {
+    "slug": "hong-kong",
+    "name": "Hong Kong",
+    "flag": "HK",
+    "verified": true,
+    "top20": true,
+    "ease": "Easy in the city",
+    "summary": "Hong Kong has a long Buddhist vegetarian tradition (齋, jaai) and a large vegan restaurant scene, from monastery lunches to plant-based dim sum. Everyday Cantonese cooking leans on oyster sauce, chicken stock and lard, so in ordinary restaurants ask, or choose a vegetarian one.",
+    "word": "全素 (chyun sou, vegan); 齋 (jaai, Buddhist vegetarian)",
+    "first_dish": "Lunch at Po Lin Monastery's vegetarian restaurant on Lantau",
+    "phrase_lang": "Cantonese",
+    "phrase": "我食全素。我唔食肉、魚、海鮮、蛋、奶同蜜糖。唔該唔好落蠔油、魚露同豬油。",
+    "phrase_roman": "Ngo sik chyun sou. Ngo m sik yuk, yu, hoi sin, daan, naai tung mat tong. M goi m hou lok hou yau, yu lou tung jyu yau.",
+    "watch": [
+      "Oyster sauce (蠔油) on stir-fried greens",
+      "Pork or chicken stock in soups, congee and noodle broths",
+      "Dried shrimp and Chinese sausage in turnip cake and clay-pot rice",
+      "Egg in wonton noodles and many pastries",
+      "Evaporated milk in milk tea and desserts"
+    ],
+    "dishes": [
+      {
+        "name": "Buddhist vegetarian food",
+        "local": "齋菜 (jaai choi)",
+        "status": "vegan",
+        "note": "Vegetarian restaurants and monastery canteens serve fully plant-based meals, often with tofu-skin 'goose' and mock meats."
+      },
+      {
+        "name": "Buddha's delight",
+        "local": "羅漢齋 (lo hon jaai)",
+        "status": "usually",
+        "note": "Braised mushrooms, tofu skin, glass noodles and vegetables. Check for oyster sauce outside vegetarian restaurants."
+      },
+      {
+        "name": "Plain rice noodle rolls",
+        "local": "齋腸粉 (jaai cheung fun)",
+        "status": "usually",
+        "note": "Silky steamed rice rolls with soy, sesame and sweet sauce. Avoid the shrimp, beef and barbecue-pork versions."
+      },
+      {
+        "name": "Stir-fried choi sum",
+        "local": "蒜蓉炒菜心 (syun yung chaau choi sam)",
+        "status": "ask",
+        "note": "Often served with oyster sauce. Ask for it with garlic instead (蒜蓉)."
+      },
+      {
+        "name": "Tofu pudding",
+        "local": "豆腐花 (dau fu fa)",
+        "status": "vegan",
+        "note": "Silken tofu in ginger or brown-sugar syrup, a classic dessert."
+      }
+    ],
+    "more_dishes": [
+      {
+        "group": "Main dishes",
+        "name": "Vegetarian goose",
+        "local": "素鵝 (sou ngo)",
+        "status": "usually",
+        "note": "Tofu skin rolled and braised in soy sauce, a Buddhist classic."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Braised tofu with mushrooms",
+        "local": "冬菇炆豆腐 (dung gu man dau fu)",
+        "status": "ask",
+        "note": "Usually braised with oyster sauce; vegetarian restaurants use mushroom sauce."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Clay-pot rice",
+        "local": "煲仔飯 (bou zai faan)",
+        "status": "ask",
+        "note": "Usually cooked with Chinese sausage or chicken. A few places make a vegetable version."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Fried turnip cake",
+        "local": "蘿蔔糕 (lo baak gou)",
+        "status": "ask",
+        "note": "Usually contains dried shrimp and Chinese sausage; vegetarian restaurants make a plain one."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Vegetable dumplings",
+        "local": "素餃 (sou gaau)",
+        "status": "ask",
+        "note": "Check the filling for egg and the wrapper for lard."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Egg waffles",
+        "local": "雞蛋仔 (gai daan zai)",
+        "status": "no",
+        "note": "The famous street snack is made with egg and milk."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Red bean soup",
+        "local": "紅豆沙 (hung dau sa)",
+        "status": "usually",
+        "note": "Sweet red-bean soup, often with dried tangerine peel."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Mango pomelo sago",
+        "local": "楊枝甘露 (yeung ji gam lou)",
+        "status": "ask",
+        "note": "Often made with evaporated milk or cream; some dessert shops use coconut milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Hong Kong milk tea",
+        "local": "奶茶 (naai cha)",
+        "status": "no",
+        "note": "Made with evaporated milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Chinese tea",
+        "local": "茶 (cha)",
+        "status": "vegan",
+        "note": "Pu'er, jasmine and oolong are poured freely at dim sum."
+      }
+    ],
+    "regions": [
+      {
+        "region": "Hong Kong Island",
+        "text": "Central, Sheung Wan and Wan Chai have most of the vegan cafés and plant-based restaurants."
+      },
+      {
+        "region": "Kowloon",
+        "text": "Old-style Buddhist vegetarian restaurants and busy street food. At stalls, ask about fillings and sauces."
+      },
+      {
+        "region": "Lantau Island",
+        "text": "The vegetarian restaurant at Po Lin Monastery, by the Big Buddha, serves a set Buddhist meal."
+      },
+      {
+        "region": "The New Territories",
+        "text": "Quieter towns and traditional markets. Fewer vegetarian restaurants, so carry the phrase card."
+      }
+    ],
+    "eating_out": [
+      "Look for 齋 or 素食 on signs and menus: they mean vegetarian, and usually no egg either.",
+      "For greens, say 唔該唔好落蠔油 (no oyster sauce, please) and ask for garlic (蒜蓉) instead.",
+      "Dim sum menus usually have a few vegetarian items; ask which have no egg or lard.",
+      "Many Cantonese kitchens will cook a dish 'jaai' style if you ask."
+    ],
+    "shopping": [
+      "Supermarkets such as Wellcome and ParknShop sell tofu, soy milk and a wide range of plant-based products.",
+      "Wet markets sell tofu, greens, mushrooms and fruit."
+    ],
+    "phrases": [
+      {
+        "en": "No oyster sauce, please.",
+        "local": "唔該唔好落蠔油。",
+        "roman": "M goi m hou lok hou yau."
+      },
+      {
+        "en": "No meat, please.",
+        "local": "唔該唔要肉。",
+        "roman": "M goi m yiu yuk."
+      },
+      {
+        "en": "No egg, please.",
+        "local": "唔該唔要蛋。",
+        "roman": "M goi m yiu daan."
+      },
+      {
+        "en": "With garlic instead, please.",
+        "local": "唔該用蒜蓉炒。",
+        "roman": "M goi yung syun yung chaau."
+      },
+      {
+        "en": "Is this vegetarian?",
+        "local": "呢個係唔係齋㗎？",
+        "roman": "Ni go hai m hai jaai ga?"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Hong Kong good for vegans?",
+        "a": "Yes. It has many vegan and Buddhist vegetarian restaurants. In ordinary Cantonese restaurants, ask for no oyster sauce, stock or egg."
+      },
+      {
+        "q": "What does 齋 (jaai) mean?",
+        "a": "Buddhist vegetarian food: no meat, fish or egg, and often no garlic or onion. Dairy is rarely used."
+      },
+      {
+        "q": "Is cheung fun vegan?",
+        "a": "The plain rice rolls served with soy and sweet sauce usually are. The shrimp, beef and barbecue-pork versions are not."
+      }
+    ],
+    "book_city": "Hong Kong",
+    "rank": null,
+    "arrivals_m": null
+  },
+  {
+    "slug": "malaysia",
+    "name": "Malaysia",
+    "flag": "MY",
+    "verified": true,
+    "top20": true,
+    "ease": "Easy: three cuisines to choose from",
+    "summary": "Malaysia mixes Malay, Chinese and Indian cooking, and two of the three have strong vegetarian traditions: South Indian banana-leaf restaurants and Chinese Buddhist vegetarian shops are everywhere. Malay food is harder, because belacan (shrimp paste) and ikan bilis (dried anchovies) turn up in sambals and sides.",
+    "word": "vegan; vegetarian; 斋 (zhāi) at Chinese vegetarian shops",
+    "first_dish": "A vegetarian banana-leaf meal",
+    "phrase_lang": "Malay",
+    "phrase": "Saya vegan. Saya tidak makan daging, ayam, ikan, makanan laut, telur, susu, mentega atau madu. Tolong jangan letak belacan, sos tiram atau ikan bilis.",
+    "phrase_roman": "",
+    "watch": [
+      "Belacan (shrimp paste) in sambal and stir-fried greens",
+      "Ikan bilis (dried anchovies) with nasi lemak and in stock",
+      "Egg in noodles and fried rice",
+      "Ghee in roti and Indian sweets",
+      "Condensed milk in tea and desserts"
+    ],
+    "dishes": [
+      {
+        "name": "Banana-leaf rice",
+        "local": "Nasi daun pisang",
+        "status": "usually",
+        "note": "A South Indian rice meal on a banana leaf with vegetable curries, dhal, pickles and papadum. Check for yoghurt and ghee."
+      },
+      {
+        "name": "Chinese vegetarian food",
+        "local": "斋 (zhāi)",
+        "status": "vegan",
+        "note": "Vegetarian shops serve plant-based rice, noodles, curries and mock meats."
+      },
+      {
+        "name": "Thosai",
+        "local": "Thosai",
+        "status": "usually",
+        "note": "A fermented rice-and-lentil pancake with coconut chutney and sambar. Some cooks brush it with ghee."
+      },
+      {
+        "name": "Roti canai with dhal",
+        "local": "Roti canai",
+        "status": "ask",
+        "note": "Flaky flatbread with lentil curry. The dough often contains ghee or condensed milk, and sometimes egg."
+      },
+      {
+        "name": "Nasi lemak",
+        "local": "Nasi lemak",
+        "status": "ask",
+        "note": "Coconut rice with sambal, peanuts and cucumber. Usually served with anchovies and egg, and the sambal has belacan. Vegetarian shops make a plant-based version."
+      },
+      {
+        "name": "Cendol",
+        "local": "Cendol",
+        "status": "usually",
+        "note": "Shaved ice with coconut milk, palm sugar syrup and green rice-flour jelly."
+      }
+    ],
+    "more_dishes": [
+      {
+        "group": "Main dishes",
+        "name": "Vegetable curry",
+        "local": "Kari sayur",
+        "status": "usually",
+        "note": "Indian-style vegetable curry. Check for ghee or yoghurt."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Fried tempeh",
+        "local": "Tempeh goreng",
+        "status": "usually",
+        "note": "Crisp fried tempeh, often with chilli. Check the sambal for anchovies."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Mixed rice",
+        "local": "Nasi campur / 杂饭 (zá fàn)",
+        "status": "ask",
+        "note": "Choose your own dishes from a counter. Pick vegetables and tofu, and ask about shrimp paste."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Fried flat noodles",
+        "local": "Char kway teow",
+        "status": "ask",
+        "note": "Usually has egg, lard and seafood. Chinese vegetarian shops make a vegan version."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Fried banana",
+        "local": "Pisang goreng",
+        "status": "usually",
+        "note": "Bananas in a crisp batter of flour and water."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Curry puff",
+        "local": "Karipap",
+        "status": "ask",
+        "note": "Potato curry filling, sometimes with chicken; the pastry may contain margarine or butter."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Steamed and layered cakes",
+        "local": "Kuih",
+        "status": "usually",
+        "note": "Rice flour, coconut milk and palm sugar. A few kinds contain egg."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Shaved ice with beans",
+        "local": "Ais kacang",
+        "status": "ask",
+        "note": "Red beans, jelly and syrups over ice, often topped with evaporated milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Pulled tea",
+        "local": "Teh tarik",
+        "status": "no",
+        "note": "Made with condensed milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Coconut water",
+        "local": "Air kelapa",
+        "status": "vegan",
+        "note": "Fresh coconuts are sold at stalls everywhere."
+      }
+    ],
+    "regions": [
+      {
+        "region": "Kuala Lumpur",
+        "text": "Brickfields, KL's Little India, has vegetarian banana-leaf restaurants, and the city has many Chinese vegetarian shops and vegan cafés."
+      },
+      {
+        "region": "Penang",
+        "text": "Famous for street food. George Town has Indian vegetarian restaurants and Chinese vegetarian hawker stalls."
+      },
+      {
+        "region": "Melaka",
+        "text": "Peranakan (Nyonya) cooking uses belacan widely, so ask carefully."
+      },
+      {
+        "region": "Sabah and Sarawak",
+        "text": "Fewer vegetarian restaurants outside the cities. Carry the phrase card."
+      }
+    ],
+    "eating_out": [
+      "Look for 'vegetarian', 斋 or 素食 on Chinese shop signs, and 'pure vegetarian' at Indian restaurants.",
+      "'Tak nak belacan' (no shrimp paste) and 'tak nak ikan bilis' (no anchovies) cover most Malay dishes.",
+      "During the Nine Emperor Gods Festival, in the ninth lunar month, many Chinese hawkers cook vegetarian.",
+      "English is widely spoken, so you can usually explain what you don't eat."
+    ],
+    "shopping": [
+      "Supermarkets sell tofu, tempeh, soy milk and plant-based products.",
+      "Tempeh is cheap and sold at most wet markets."
+    ],
+    "phrases": [
+      {
+        "en": "No shrimp paste, please.",
+        "local": "Tolong jangan letak belacan.",
+        "roman": ""
+      },
+      {
+        "en": "No anchovies, please.",
+        "local": "Tak nak ikan bilis.",
+        "roman": ""
+      },
+      {
+        "en": "No egg, please.",
+        "local": "Tak nak telur.",
+        "roman": ""
+      },
+      {
+        "en": "No meat or seafood, please.",
+        "local": "Tak nak daging atau makanan laut.",
+        "roman": ""
+      },
+      {
+        "en": "Is this vegetarian?",
+        "local": "Ini vegetarian ke?",
+        "roman": ""
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Malaysia good for vegans?",
+        "a": "Yes. Indian banana-leaf restaurants and Chinese vegetarian shops make it one of the easiest countries in South-East Asia. Malay dishes need more care because of shrimp paste and anchovies."
+      },
+      {
+        "q": "Is nasi lemak vegan?",
+        "a": "Not as standard: it comes with anchovies and egg, and the sambal usually contains shrimp paste. Vegetarian shops make a vegan version."
+      },
+      {
+        "q": "Is roti canai vegan?",
+        "a": "Often not: the dough usually contains ghee or condensed milk. Ask, or choose thosai, which is usually vegan."
+      }
+    ],
+    "book_city": "Penang",
+    "rank": null,
+    "arrivals_m": null
+  },
+  {
+    "slug": "united-arab-emirates",
+    "name": "the United Arab Emirates",
+    "short": "the UAE",
+    "flag": "AE",
+    "verified": true,
+    "top20": true,
+    "ease": "Easy in Dubai and Abu Dhabi",
+    "summary": "Food in the UAE mixes Emirati, Levantine, Indian and Pakistani cooking, and the Middle Eastern mezze table is full of dishes that are vegan by tradition: hummus, falafel, tabbouleh and muhammara. Dubai and Abu Dhabi have many vegan restaurants and well-stocked supermarkets. Watch for ghee, yoghurt and butter in rice, breads and sweets.",
+    "word": "نباتي صرف (nabati sirf, vegan); 'vegan' is widely understood",
+    "first_dish": "A mezze spread at a Lebanese restaurant",
+    "phrase_lang": "Arabic",
+    "phrase": "أنا نباتي صرف. لا آكل اللحم ولا الدجاج ولا السمك ولا البيض ولا الحليب ولا الجبن ولا الزبدة ولا العسل.",
+    "phrase_roman": "Ana nabati sirf. La akul al-lahm wala ad-dajaj wala as-samak wala al-bayd wala al-halib wala al-jubn wala az-zubda wala al-asal.",
+    "watch": [
+      "Ghee (samn) in rice, Emirati dishes and sweets",
+      "Yoghurt in dips, sauces and marinades",
+      "Butter brushed on breads and pastries",
+      "Meat stock in rice and lentil soup",
+      "Cheese in pastries such as fatayer and manakish"
+    ],
+    "dishes": [
+      {
+        "name": "Hummus",
+        "local": "حمص (hummus)",
+        "status": "vegan",
+        "note": "Chickpeas, tahini, lemon and olive oil. Vegan unless topped with meat."
+      },
+      {
+        "name": "Falafel wrap",
+        "local": "فلافل (falafel)",
+        "status": "usually",
+        "note": "Fried chickpea fritters in flatbread with salad, pickles and tahini sauce. Ask for tahini, not garlic mayonnaise or yoghurt."
+      },
+      {
+        "name": "Tabbouleh",
+        "local": "تبولة (tabbouleh)",
+        "status": "vegan",
+        "note": "Parsley, tomato, bulgur, lemon and olive oil."
+      },
+      {
+        "name": "Red pepper and walnut dip",
+        "local": "محمرة (muhammara)",
+        "status": "vegan",
+        "note": "Roasted peppers, walnuts and pomegranate molasses."
+      },
+      {
+        "name": "Slow-cooked broad beans",
+        "local": "فول مدمس (ful medames)",
+        "status": "usually",
+        "note": "Broad beans with olive oil, lemon and cumin, a breakfast staple. Some cafés add butter or ghee."
+      },
+      {
+        "name": "Spiced rice",
+        "local": "مجبوس (machboos)",
+        "status": "no",
+        "note": "The Emirati national dish: spiced rice cooked with meat or fish and ghee."
+      }
+    ],
+    "more_dishes": [
+      {
+        "group": "Main dishes",
+        "name": "Lentils and rice with crispy onions",
+        "local": "مجدرة (mujaddara)",
+        "status": "usually",
+        "note": "A Levantine staple of lentils, rice and fried onions."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Lentil soup",
+        "local": "شوربة عدس (shorbat adas)",
+        "status": "usually",
+        "note": "Check it isn't made with chicken stock or finished with butter."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Vegetable biryani",
+        "local": "برياني خضار",
+        "status": "ask",
+        "note": "Usually cooked with ghee and often served with yoghurt."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Bread salad",
+        "local": "فتوش (fattoush)",
+        "status": "vegan",
+        "note": "Salad with toasted flatbread, sumac and pomegranate molasses."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Stuffed vine leaves",
+        "local": "ورق عنب (warak enab)",
+        "status": "usually",
+        "note": "The vegetarian kind is filled with rice, tomato and herbs."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Thyme flatbread",
+        "local": "مناقيش زعتر (manakish zaatar)",
+        "status": "usually",
+        "note": "Flatbread with za'atar and olive oil. Check the dough has no milk."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Smoky aubergine dip",
+        "local": "متبل (moutabal)",
+        "status": "usually",
+        "note": "Aubergine with tahini and lemon; some versions add yoghurt."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Dates",
+        "local": "تمر (tamr)",
+        "status": "vegan",
+        "note": "Hospitality in the Emirates starts with dates and coffee."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Sweet dumplings",
+        "local": "لقيمات (luqaimat)",
+        "status": "ask",
+        "note": "Fried dough balls with date syrup. The batter sometimes has milk, and some are fried in ghee."
+      },
+      {
+        "group": "Drinks",
+        "name": "Arabic coffee",
+        "local": "قهوة (gahwa)",
+        "status": "vegan",
+        "note": "Lightly roasted coffee with cardamom, served without milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Karak tea",
+        "local": "شاي كرك (karak)",
+        "status": "no",
+        "note": "Spiced tea made with evaporated milk."
+      }
+    ],
+    "regions": [
+      {
+        "region": "Dubai",
+        "text": "Dozens of vegan and plant-based restaurants, plus Lebanese and Indian vegetarian restaurants in Bur Dubai and Karama."
+      },
+      {
+        "region": "Abu Dhabi",
+        "text": "A similar range on a smaller scale. Hotel restaurants usually have vegan options on request."
+      },
+      {
+        "region": "Sharjah and the northern emirates",
+        "text": "Fewer vegan restaurants. Indian vegetarian and Lebanese cafés are the safest choices."
+      }
+    ],
+    "eating_out": [
+      "Lebanese and Syrian restaurants are the easiest: most of the mezze is vegan.",
+      "Indian vegetarian restaurants, many of them South Indian, are common. Ask about ghee.",
+      "English is spoken almost everywhere, so you can explain what you don't eat.",
+      "Delivery apps such as Talabat and Deliveroo let you search for 'vegan'."
+    ],
+    "shopping": [
+      "Supermarkets such as Carrefour, Spinneys and Waitrose stock plant milks, tofu and vegan ranges.",
+      "Souks and markets sell dates, nuts, spices and fresh fruit."
+    ],
+    "phrases": [
+      {
+        "en": "Without meat, please.",
+        "local": "بدون لحم، من فضلك.",
+        "roman": "Bidun lahm, min fadlak."
+      },
+      {
+        "en": "Without butter or ghee, please.",
+        "local": "بدون زبدة أو سمن، من فضلك.",
+        "roman": "Bidun zubda aw samn, min fadlak."
+      },
+      {
+        "en": "Without yoghurt or cheese, please.",
+        "local": "بدون لبن أو جبن، من فضلك.",
+        "roman": "Bidun laban aw jubn, min fadlak."
+      },
+      {
+        "en": "Is there meat or meat stock in this?",
+        "local": "هل فيه لحم أو مرق لحم؟",
+        "roman": "Hal fihi lahm aw maraq lahm?"
+      },
+      {
+        "en": "Is this vegan?",
+        "local": "هل هذا نباتي صرف؟",
+        "roman": "Hal hatha nabati sirf?"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Dubai good for vegans?",
+        "a": "Yes. Dubai has many vegan restaurants, and Lebanese, Syrian and Indian restaurants serve plenty of vegan dishes."
+      },
+      {
+        "q": "Is hummus vegan?",
+        "a": "Yes, by tradition: chickpeas, tahini, lemon and olive oil. Avoid versions topped with meat."
+      },
+      {
+        "q": "Is Emirati food vegan?",
+        "a": "Mostly not: machboos and harees are cooked with meat and ghee. Dates, Arabic coffee and the mezze table are the vegan side."
+      }
+    ],
+    "book_city": "Dubai",
+    "rank": null,
+    "arrivals_m": null
+  },
+  {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia",
+    "flag": "SA",
+    "verified": true,
+    "top20": true,
+    "ease": "Medium: easiest at breakfast",
+    "summary": "Saudi food centres on rice and meat, in kabsa and mandi, but the breakfast table is a different story: ful medames, falafel (ta'amiya), hummus, flatbread and dates. Riyadh and Jeddah have a growing number of vegan and vegetarian restaurants. Watch for ghee and meat stock in rice dishes.",
+    "word": "نباتي صرف (nabati sirf, vegan); نباتي (nabati, vegetarian)",
+    "first_dish": "Ful and ta'amiya for breakfast in Jeddah",
+    "phrase_lang": "Arabic",
+    "phrase": "أنا نباتي صرف. لا آكل اللحم ولا الدجاج ولا السمك ولا البيض ولا الحليب ولا الجبن ولا الزبدة ولا العسل.",
+    "phrase_roman": "Ana nabati sirf. La akul al-lahm wala ad-dajaj wala as-samak wala al-bayd wala al-halib wala al-jubn wala az-zubda wala al-asal.",
+    "watch": [
+      "Ghee (samn) in rice, breads and sweets",
+      "Meat stock in rice dishes and soups",
+      "Yoghurt and laban served alongside",
+      "Butter and cheese in pastries",
+      "Egg in mutabbaq and some breads"
+    ],
+    "dishes": [
+      {
+        "name": "Slow-cooked broad beans",
+        "local": "فول (ful)",
+        "status": "usually",
+        "note": "Broad beans with olive oil, cumin and lemon, eaten with bread at breakfast. Some shops add ghee."
+      },
+      {
+        "name": "Falafel",
+        "local": "طعمية (ta'amiya)",
+        "status": "usually",
+        "note": "Fried chickpea or broad-bean fritters. Check the sauce."
+      },
+      {
+        "name": "Hummus",
+        "local": "حمص (hummus)",
+        "status": "vegan",
+        "note": "Chickpeas, tahini, lemon and olive oil."
+      },
+      {
+        "name": "Dates",
+        "local": "تمر (tamr)",
+        "status": "vegan",
+        "note": "Saudi Arabia grows hundreds of varieties, served with Saudi coffee."
+      },
+      {
+        "name": "Kabsa",
+        "local": "كبسة (kabsa)",
+        "status": "no",
+        "note": "The national dish: spiced rice with chicken or lamb. Vegetable versions are rare."
+      },
+      {
+        "name": "Stuffed pan bread",
+        "local": "مطبق (mutabbaq)",
+        "status": "no",
+        "note": "Folded bread usually filled with egg and meat."
+      }
+    ],
+    "more_dishes": [
+      {
+        "group": "Main dishes",
+        "name": "Lentil soup",
+        "local": "شوربة عدس (shorbat adas)",
+        "status": "usually",
+        "note": "Check it isn't made with chicken stock or finished with butter."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Vegetable stew",
+        "local": "مرق خضار (marag)",
+        "status": "ask",
+        "note": "Tomato-based stews are usually cooked with meat stock."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Cracked wheat porridge",
+        "local": "جريش (jareesh)",
+        "status": "ask",
+        "note": "Usually cooked in stock and topped with ghee."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Spiced chickpeas",
+        "local": "بليلة (balilah)",
+        "status": "usually",
+        "note": "Boiled chickpeas with cumin and lemon, a street snack."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Samosas",
+        "local": "سمبوسة (sambousa)",
+        "status": "ask",
+        "note": "Ramadan pastries. Vegetable and lentil fillings exist, but many contain cheese or meat."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Date biscuits",
+        "local": "معمول (maamoul)",
+        "status": "ask",
+        "note": "Usually made with butter or ghee."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Kunafa",
+        "local": "كنافة (kunafa)",
+        "status": "no",
+        "note": "Pastry with cheese or cream and ghee."
+      },
+      {
+        "group": "Drinks",
+        "name": "Saudi coffee",
+        "local": "قهوة سعودية (gahwa)",
+        "status": "vegan",
+        "note": "Light coffee with cardamom and sometimes saffron, served without milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Fresh juice",
+        "local": "عصير (aseer)",
+        "status": "usually",
+        "note": "Juice bars are everywhere. Avocado and some mango juices are blended with milk."
+      }
+    ],
+    "regions": [
+      {
+        "region": "Riyadh",
+        "text": "The widest choice of international restaurants, including vegan and vegetarian places, plus Indian and Pakistani restaurants."
+      },
+      {
+        "region": "Jeddah and the Hejaz",
+        "text": "More beans and breads in the local cooking. Ful and ta'amiya shops are everywhere."
+      },
+      {
+        "region": "AlUla and the regions",
+        "text": "Fewer options. Rely on breakfast staples, salads, dates and the phrase card."
+      }
+    ],
+    "eating_out": [
+      "Ful and ta'amiya shops open early: breakfast is the easiest vegan meal of the day.",
+      "Indian and Pakistani restaurants have vegetable dishes. Ask about ghee.",
+      "During Ramadan most restaurants open from sunset until late.",
+      "Delivery apps such as HungerStation and Jahez let you search for vegetarian dishes."
+    ],
+    "shopping": [
+      "Supermarkets such as Danube, Panda and Tamimi sell plant milks, tofu and imported vegan products in the big cities.",
+      "Every souk sells dates, nuts and spices."
+    ],
+    "phrases": [
+      {
+        "en": "Without meat, please.",
+        "local": "بدون لحم، من فضلك.",
+        "roman": "Bidun lahm, min fadlak."
+      },
+      {
+        "en": "Without butter or ghee, please.",
+        "local": "بدون زبدة أو سمن، من فضلك.",
+        "roman": "Bidun zubda aw samn, min fadlak."
+      },
+      {
+        "en": "Without yoghurt or cheese, please.",
+        "local": "بدون لبن أو جبن، من فضلك.",
+        "roman": "Bidun laban aw jubn, min fadlak."
+      },
+      {
+        "en": "Is there meat or meat stock in this?",
+        "local": "هل فيه لحم أو مرق لحم؟",
+        "roman": "Hal fihi lahm aw maraq lahm?"
+      },
+      {
+        "en": "Is this vegan?",
+        "local": "هل هذا نباتي صرف؟",
+        "roman": "Hal hatha nabati sirf?"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Saudi Arabia good for vegans?",
+        "a": "It takes some planning. Breakfast staples like ful, falafel and hummus are easy, and Riyadh and Jeddah have vegan restaurants, but most main dishes are built on meat and ghee."
+      },
+      {
+        "q": "Is kabsa vegan?",
+        "a": "No: it's rice cooked with chicken or lamb and stock."
+      },
+      {
+        "q": "What can vegans eat for breakfast in Saudi Arabia?",
+        "a": "Ful (broad beans), ta'amiya (falafel), hummus, flatbread, olives and dates."
+      }
+    ],
+    "book_city": "Riyadh",
+    "rank": null,
+    "arrivals_m": null
+  },
+  {
+    "slug": "austria",
+    "name": "Austria",
+    "flag": "AT",
+    "verified": true,
+    "top20": true,
+    "ease": "Easy in Vienna",
+    "summary": "Austrian cooking is famous for schnitzel and cream cakes, but Vienna is one of Europe's easiest cities for vegans, with vegan restaurants, bakeries and clearly labelled menus. Traditional dishes are harder: butter, lard and cream turn up in most of them. Look for pumpkin-seed-oil salads, potato dishes and the vegan options most restaurants now offer.",
+    "word": "vegan",
+    "first_dish": "Styrian runner-bean salad with pumpkin seed oil",
+    "phrase_lang": "German (Austria)",
+    "phrase": "Ich bin vegan. Ich esse kein Fleisch, keinen Fisch, keine Eier, keine Milchprodukte, keine Butter und keinen Honig.",
+    "phrase_roman": "",
+    "watch": [
+      "Butter and lard (Schmalz) in potatoes, dumplings and pastries",
+      "Cream (Schlagobers, Sauerrahm) on desserts and in soups",
+      "Egg in dumplings (Knödel) and noodles (Nockerl)",
+      "Bacon (Speck) in salads and dumplings",
+      "Beef stock (Rindsuppe) in soups and potato salad"
+    ],
+    "dishes": [
+      {
+        "name": "Runner-bean salad",
+        "local": "Käferbohnensalat",
+        "status": "vegan",
+        "note": "Big Styrian runner beans with onion, vinegar and dark pumpkin seed oil."
+      },
+      {
+        "name": "Roast chestnuts",
+        "local": "Maroni",
+        "status": "vegan",
+        "note": "Sold hot from street stands in winter."
+      },
+      {
+        "name": "Viennese potato salad",
+        "local": "Erdäpfelsalat",
+        "status": "usually",
+        "note": "Dressed with vinegar, oil, onion and broth, not mayonnaise. The broth is sometimes beef stock."
+      },
+      {
+        "name": "Bread rolls and pretzels",
+        "local": "Semmel und Brezel",
+        "status": "usually",
+        "note": "Usually flour, water, yeast and salt. Some are brushed with butter."
+      },
+      {
+        "name": "Apple strudel",
+        "local": "Apfelstrudel",
+        "status": "ask",
+        "note": "The pulled dough is often made with oil, but the filling usually has butter-fried breadcrumbs. Vegan versions are common in Vienna."
+      },
+      {
+        "name": "Pumpkin soup",
+        "local": "Kürbiscremesuppe",
+        "status": "ask",
+        "note": "Usually made with cream and often with meat stock. Vegan versions are finished with pumpkin seed oil."
+      }
+    ],
+    "more_dishes": [
+      {
+        "group": "Main dishes",
+        "name": "Potato goulash",
+        "local": "Erdäpfelgulasch",
+        "status": "ask",
+        "note": "Often cooked with sausage and meat stock; vegetarian versions exist."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Mushroom ragout",
+        "local": "Schwammerlragout",
+        "status": "ask",
+        "note": "Usually finished with cream."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Vegan schnitzel",
+        "local": "Veganes Schnitzel",
+        "status": "usually",
+        "note": "Many Viennese restaurants now offer a breaded celeriac, cauliflower or seitan schnitzel. Check it's marked vegan."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Sauerkraut",
+        "local": "Sauerkraut",
+        "status": "usually",
+        "note": "Check it isn't cooked with lard or bacon."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "Fried dough with garlic",
+        "local": "Langos",
+        "status": "ask",
+        "note": "Often topped with sour cream and cheese. Ask for it with garlic only."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Plum dumplings",
+        "local": "Zwetschkenknödel",
+        "status": "ask",
+        "note": "The dough often contains quark and egg."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Shredded pancake",
+        "local": "Kaiserschmarrn",
+        "status": "no",
+        "note": "Made with egg and milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Coffee house melange",
+        "local": "Melange",
+        "status": "ask",
+        "note": "Viennese coffee houses increasingly offer oat or soy milk."
+      },
+      {
+        "group": "Drinks",
+        "name": "Apple juice spritzer",
+        "local": "Apfelsaft gespritzt",
+        "status": "vegan",
+        "note": "Apple juice with sparkling water, on every menu."
+      }
+    ],
+    "regions": [
+      {
+        "region": "Vienna",
+        "text": "Many vegan restaurants, cafés and bakeries, and traditional Beisl taverns increasingly offer a vegan dish. The Naschmarkt has falafel and Middle Eastern stalls."
+      },
+      {
+        "region": "Styria",
+        "text": "Pumpkin seed oil country: bean salads, pumpkin dishes and orchards."
+      },
+      {
+        "region": "Tyrol and the Alps",
+        "text": "Hearty mountain food built on cheese, bacon and dumplings. Some mountain huts list a vegan dish; ask ahead."
+      },
+      {
+        "region": "Salzburg",
+        "text": "A good choice of vegetarian restaurants; traditional menus are heavy on dairy."
+      }
+    ],
+    "eating_out": [
+      "Most menus mark vegetarian and vegan dishes, often with a 'V' or a leaf symbol.",
+      "Ask 'Ist da Butter oder Schmalz drin?' (is there butter or lard in it?).",
+      "In Austria, cream is Schlagobers and potatoes are Erdäpfel: words you won't see in Germany.",
+      "Bakeries increasingly label vegan pastries."
+    ],
+    "shopping": [
+      "Supermarkets such as Billa, Spar and Hofer carry large vegan ranges, including their own brands.",
+      "Pumpkin seed oil makes a good souvenir."
+    ],
+    "phrases": [
+      {
+        "en": "Without butter, please.",
+        "local": "Ohne Butter, bitte.",
+        "roman": ""
+      },
+      {
+        "en": "Without cream, please.",
+        "local": "Ohne Schlagobers und ohne Sauerrahm, bitte.",
+        "roman": ""
+      },
+      {
+        "en": "Is there lard or bacon in it?",
+        "local": "Ist da Schmalz oder Speck drin?",
+        "roman": ""
+      },
+      {
+        "en": "Is the soup made with meat stock?",
+        "local": "Ist die Suppe mit Rindsuppe gemacht?",
+        "roman": ""
+      },
+      {
+        "en": "Do you have a vegan dish?",
+        "local": "Haben Sie ein veganes Gericht?",
+        "roman": ""
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Vienna good for vegans?",
+        "a": "Yes. Vienna has many vegan restaurants and bakeries, and most restaurants mark vegan dishes."
+      },
+      {
+        "q": "Is apple strudel vegan?",
+        "a": "Not usually: the filling has butter-fried breadcrumbs. Vegan strudel is easy to find in Vienna."
+      },
+      {
+        "q": "Is Austrian food vegan-friendly?",
+        "a": "The traditional dishes rely on butter, cream and meat, but salads with pumpkin seed oil, bread, chestnuts and the vegan dishes on modern menus make it easy."
+      }
+    ],
+    "book_city": "Vienna",
+    "rank": null,
+    "arrivals_m": null
+  },
+  {
+    "slug": "netherlands",
+    "name": "the Netherlands",
+    "flag": "NL",
+    "verified": true,
+    "top20": true,
+    "ease": "Very easy",
+    "summary": "The Netherlands is one of Europe's easiest countries for vegans: supermarkets have large plant-based ranges, and Amsterdam, Rotterdam and Utrecht have many vegan restaurants. Traditional Dutch food is built on butter, cheese and meat, so for local flavour look to the Indonesian and Surinamese kitchens that are part of Dutch food culture.",
+    "word": "veganistisch (or simply vegan)",
+    "first_dish": "Fries with peanut sauce",
+    "phrase_lang": "Dutch",
+    "phrase": "Ik ben veganist. Ik eet geen vlees, vis, eieren, zuivel, boter of honing.",
+    "phrase_roman": "",
+    "watch": [
+      "Butter in stamppot and on bread",
+      "Cheese (kaas) on almost everything",
+      "Egg in pancakes and poffertjes",
+      "Beef fat in some snack-bar fryers",
+      "Gelatine in some sweets and liquorice"
+    ],
+    "dishes": [
+      {
+        "name": "Fries with peanut sauce",
+        "local": "Patat met pindasaus",
+        "status": "usually",
+        "note": "Peanut sauce is usually vegan. Some snack bars fry in beef fat, so ask."
+      },
+      {
+        "name": "Chocolate sprinkles on bread",
+        "local": "Brood met hagelslag",
+        "status": "usually",
+        "note": "A Dutch breakfast classic. Many brands are vegan; spread it on margarine."
+      },
+      {
+        "name": "Vegetables with peanut sauce",
+        "local": "Gado-gado",
+        "status": "ask",
+        "note": "From the Indonesian rijsttafel. Check for egg and prawn crackers."
+      },
+      {
+        "name": "Split-pea soup",
+        "local": "Erwtensoep (snert)",
+        "status": "ask",
+        "note": "Thick winter soup, traditionally with smoked sausage and pork. Vegetarian versions exist."
+      },
+      {
+        "name": "Mash with kale",
+        "local": "Stamppot boerenkool",
+        "status": "ask",
+        "note": "Potatoes mashed with kale, usually with butter and milk and served with sausage."
+      },
+      {
+        "name": "Bitterballen",
+        "local": "Bitterballen",
+        "status": "no",
+        "note": "Crisp balls of meat ragout. Vegan versions are widely sold."
+      }
+    ],
+    "more_dishes": [
+      {
+        "group": "Main dishes",
+        "name": "Surinamese roti",
+        "local": "Roti",
+        "status": "ask",
+        "note": "Flatbread with curried potato, long beans and chickpeas. Check the roti for egg and ghee."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Carrot and onion mash",
+        "local": "Hutspot",
+        "status": "ask",
+        "note": "Usually made with butter and milk."
+      },
+      {
+        "group": "Main dishes",
+        "name": "Indonesian rice table",
+        "local": "Rijsttafel",
+        "status": "ask",
+        "note": "Many small dishes. Many restaurants have a vegetarian set; ask for no egg or shrimp paste (trassi)."
+      },
+      {
+        "group": "Small plates, snacks and street food",
+        "name": "New Year doughnuts",
+        "local": "Oliebollen",
+        "status": "ask",
+        "note": "Some recipes use milk and egg; many bakeries' are vegan."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Syrup waffles",
+        "local": "Stroopwafels",
+        "status": "ask",
+        "note": "Usually contain butter. Vegan ones are sold in supermarkets."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Dutch apple pie",
+        "local": "Appeltaart",
+        "status": "ask",
+        "note": "Butter pastry. Many cafés have a vegan version."
+      },
+      {
+        "group": "Bread, breakfast and sweets",
+        "name": "Liquorice",
+        "local": "Drop",
+        "status": "usually",
+        "note": "Most liquorice is vegan, but some contains gelatine or beeswax."
+      },
+      {
+        "group": "Drinks",
+        "name": "Fresh mint tea",
+        "local": "Verse muntthee",
+        "status": "vegan",
+        "note": "Fresh mint leaves in hot water, on almost every café menu."
+      }
+    ],
+    "regions": [
+      {
+        "region": "Amsterdam",
+        "text": "Dozens of vegan restaurants, bakeries and burger bars, and Indonesian and Surinamese restaurants across the city."
+      },
+      {
+        "region": "Rotterdam and The Hague",
+        "text": "Large vegan and international food scenes. The Hague is known for its Indonesian restaurants."
+      },
+      {
+        "region": "Utrecht and other cities",
+        "text": "Most cafés have a vegan option, and supermarkets make self-catering easy."
+      },
+      {
+        "region": "The countryside",
+        "text": "Traditional menus are dairy-heavy. Ask, or rely on the supermarkets."
+      }
+    ],
+    "eating_out": [
+      "Menus are often in English too, and staff are used to vegan requests.",
+      "At snack bars, ask whether the frying fat is plant-based: 'Is het frituurvet plantaardig?'",
+      "Indonesian restaurants usually have vegetarian dishes; ask for no egg or trassi (shrimp paste).",
+      "Look for 'plantaardig' (plant-based) on menus and packaging."
+    ],
+    "shopping": [
+      "Albert Heijn, Jumbo and other supermarkets have large vegan sections and their own plant-based products.",
+      "Look for the V-Label or 'plantaardig' on packaging."
+    ],
+    "phrases": [
+      {
+        "en": "Without butter, please.",
+        "local": "Zonder boter, graag.",
+        "roman": ""
+      },
+      {
+        "en": "Without cheese, please.",
+        "local": "Zonder kaas, graag.",
+        "roman": ""
+      },
+      {
+        "en": "Is the frying fat plant-based?",
+        "local": "Is het frituurvet plantaardig?",
+        "roman": ""
+      },
+      {
+        "en": "Is there egg or milk in this?",
+        "local": "Zit hier ei of melk in?",
+        "roman": ""
+      },
+      {
+        "en": "Do you have something vegan?",
+        "local": "Heeft u iets veganistisch?",
+        "roman": ""
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is the Netherlands good for vegans?",
+        "a": "Yes, it's one of the easiest countries in Europe: big supermarket ranges, vegan restaurants in every city, and staff used to the request."
+      },
+      {
+        "q": "Are Dutch fries vegan?",
+        "a": "Often, but some snack bars fry in beef fat. Ask, and choose peanut sauce or ketchup instead of mayonnaise."
+      },
+      {
+        "q": "Are stroopwafels vegan?",
+        "a": "Usually not, as they contain butter. Vegan stroopwafels are sold in supermarkets."
+      }
+    ],
+    "book_city": "Amsterdam",
+    "rank": null,
+    "arrivals_m": null
   }
 ]

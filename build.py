@@ -26,6 +26,9 @@ REFUND_DAYS = 14  # Field Guide money-back window (stated on /field-guide/ and /
 SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "NZ", "IE", "DE", "FR", "NL", "ES", "IT", "PT", "SE", "NO", "DK", "CH", "AT", "BE",
                   "FI", "JP", "SG", "IN", "LK", "TH", "MX", "BR", "ZA", "AE", "IL", "HK"]
 N_LANGS = 0
+ROMAN_LIST = ""
+_meta = ROOT / "data/ebook_meta.json"
+EBOOK_PAGES = json.loads(_meta.read_text())["pages"] if _meta.exists() else 100
 BRAND = "Vegan Food Travel"
 TAGLINE = "Eat like a local. Stay vegan."
 DESCRIPTOR = "The local food of every country, vegan by tradition."
@@ -45,6 +48,7 @@ ADSENSE_CLIENT = "ca-pub-5612486170757462"
 ADS = ADSENSE_CLIENT.startswith("ca-pub-")
 NO_ADS_PATHS = {"/field-guide/", "/field-guide/thanks/", "/free-guide/", "/thanks/", "/unsubscribed/", "/privacy/", "/terms/",
                 "/legal/", "/contact/", "/photo-credits/", "/404"}
+PINTEREST_VERIFY = ""  # paste the p:domain_verify code from Pinterest > Settings > Claimed accounts
 POSTAL = "21 Queen Street, Auckland CBD, Auckland 1010, New Zealand"  # same public address as the email footer
 
 
@@ -65,7 +69,8 @@ STATUS = {
 }
 LANG = {"French": "fr", "Spanish": "es", "Spanish (Mexico)": "es-MX", "Italian": "it", "Turkish": "tr",
         "German": "de", "Japanese": "ja", "Greek": "el", "English": "en", "Thai": "th",
-        "Sinhala": "si", "Hindi": "hi", "Portuguese": "pt-PT", "Vietnamese": "vi", "Indonesian": "id"}
+        "Sinhala": "si", "Hindi": "hi", "Portuguese": "pt-PT", "Vietnamese": "vi", "Indonesian": "id",
+        "Mandarin Chinese": "zh-CN", "Cantonese": "zh-HK", "Malay": "ms", "Arabic": "ar", "German (Austria)": "de-AT", "Dutch": "nl"}
 
 e = html.escape
 CREDITS = json.loads((ROOT / "data/photo_credits.json").read_text()) if (ROOT / "data/photo_credits.json").exists() else {}
@@ -196,6 +201,7 @@ table.phrases .roman{display:block;font-size:14px;opacity:.75;margin-top:2px}
 .faq h3{font-size:19px;margin:20px 0 4px}.faq p{margin:0}
 .watch{background:var(--card);border-left:5px solid var(--accent);border-radius:12px;padding:18px 22px 18px 40px;box-shadow:var(--shadow)}.watch li{margin:6px 0}
 .phrase{position:relative;background:#fffdf7;border:2px dashed var(--brand);border-radius:18px;padding:26px 26px 22px;font-size:clamp(19px,2.4vw,23px);line-height:1.55;box-shadow:var(--shadow)}
+[lang="ar"]{direction:rtl;text-align:right}[lang="ar-Latn"]{direction:ltr;text-align:left}
 .phrase .roman{display:block;font-size:15px;color:var(--muted);margin-top:10px}.phrase .tag{position:absolute;top:-13px;left:20px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
 .cta{background:linear-gradient(135deg,#2f6b45,#24553a);color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px);margin:56px 0;display:grid;gap:24px;grid-template-columns:1.2fr 1fr;align-items:center;box-shadow:var(--shadow)}
 .cta h2{margin:0 0 8px;color:#fff}.cta p{color:#e3eee6;margin:0}.cta .pack{background:#fffdf7;color:var(--ink);border-radius:16px;padding:18px;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.25)}
@@ -244,7 +250,7 @@ def cta_block(source, country=""):
 <div><p class="eyebrow" style="color:#bfe3c9">Free download</p><h2 id="cta-{slugify(source)}">Never go hungry abroad</h2>
 <p>Get the pocket phrase cards for all {N_COUNTRIES} countries: the vegan sentence in the local language, what to watch for, and the safest dishes to order. Plus one short email a week.</p>
 {signup_form(source, country)}</div>
-<div class="pack" aria-hidden="true"><b>Vegan phrase cards</b><ul><li>🇫🇷 Je suis végane…</li><li>🇯🇵 私はヴィーガンです…</li><li>🇲🇽 Sin manteca, por favor…</li><li>🇬🇷 Είναι νηστίσιμο;</li><li>+ 6 more countries</li></ul></div>
+<div class="pack" aria-hidden="true"><b>Vegan phrase cards</b><ul><li>🇫🇷 Je suis végane…</li><li>🇯🇵 私はヴィーガンです…</li><li>🇲🇽 Sin manteca, por favor…</li><li>🇬🇷 Είναι νηστίσιμο;</li><li>+ {N_COUNTRIES - 4} more countries</li></ul></div>
 </section>"""
 
 
@@ -270,6 +276,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 <script data-cfasync="false">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrldco.com/NjA5NDcy.js?t=609472";document.head.appendChild(s);}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {adsense_head(path)}<title>{e(title)}</title>
+<link rel="alternate" type="application/rss+xml" title="{BRAND}" href="{SITE}/feed.xml">{f'<meta name="p:domain_verify" content="{PINTEREST_VERIFY}">' if PINTEREST_VERIFY else ''}
 <meta name="description" content="{e(description)}">
 <meta name="robots" content="{robots}">
 {canon_tag}
@@ -378,7 +385,7 @@ def country_page(c, countries, i):
              (f'<a href="{country_path(prev_c)}">&larr; Vegan food in {e(prev_c["name"])}</a>' if prev_c else "<span></span>") +
              (f'<a href="{country_path(next_c)}">Vegan food in {e(next_c["name"])} &rarr;</a>' if next_c else "<span></span>") + "</nav>")
     hero = hero_block(f"{slug}/hero", f"{tname}", f"""<p class="crumbs"><a href="/">Home</a> / <a href="/#countries">Countries</a> / {e(tname)}</p>
-<p class="eyebrow" style="color:#bfe3c9">{f"#{c['rank']} most-visited country" if c.get('rank') else "Vegan food guide"}</p><h1>Vegan Food in {e(name)}</h1>
+<p class="eyebrow" style="color:#bfe3c9">{f"#{c['rank']} most-visited country" if c.get('rank') else ("Top-20 most-visited country" if c.get('top20') else "Vegan food guide")}</p><h1>Vegan Food in {e(name)}</h1>
 <p class="lead">How easy: {e(c['ease'])} · Try first: {e(c['first_dish'])}</p>""", short=True)
     body = f"""<article>
 <p class="meta" style="margin-top:22px">By <a href="/about/">{AUTHOR}</a> · {('Checked in ' + e(checked) + ' · ') if checked else ''}Updated {nice_date(c.get('updated', CONTENT_UPDATED))}</p>
@@ -404,7 +411,8 @@ def country_page(c, countries, i):
 <h2 id="plan">Plan your trip to {e(name)}</h2>
 <ul>{guide_links(GUIDE_LIST)}</ul>
 {f"""<h2 id="why">Why {e(name)}</h2>
-<p>{e(tname)} is the number {c['rank']} most-visited country in the world, with {c['arrivals_m']} million international arrivals in 2024 (UN Tourism).</p>""" if c.get('rank') else ""}
+<p>{e(tname)} is the number {c['rank']} most-visited country in the world, with {c['arrivals_m']} million international arrivals in 2024 (UN Tourism).</p>""" if c.get('rank') else (f"""<h2 id="why">Why {e(name)}</h2>
+<p>{e(tname)} is one of the world's 20 most-visited countries (UN Tourism, 2024).</p>""" if c.get('top20') else "")}
 </article>
 {pager}"""
     item_list = {"@type": "ItemList", "name": f"Traditional dishes in {name} that are vegan or can be",
@@ -477,7 +485,7 @@ def free_guide():
     body = f"""<section class="cta" style="margin-top:-60px;position:relative;z-index:5">
 <div><h2>What's in the pack</h2><p>A printable PDF with one card per country: the vegan sentence in the local language, the three things that most often catch vegans out, and the safest traditional dishes to order.</p>
 {signup_form("/free-guide/")}</div>
-<div class="pack" aria-hidden="true"><b>Inside</b><ul><li>{N_COUNTRIES} countries, {N_LANGS} languages</li><li>Romanised Japanese, Greek, Thai, Hindi and Sinhala</li><li>Hidden ingredients to ask about</li><li>Prints on one sheet per country</li></ul></div></section>
+<div class="pack" aria-hidden="true"><b>Inside</b><ul><li>{N_COUNTRIES} countries, {N_LANGS} languages</li><li>Pronunciation for {ROMAN_LIST}</li><li>Hidden ingredients to ask about</li><li>Prints on one sheet per country</li></ul></div></section>
 <h2>Why people download it</h2>
 <ul class="steps"><li><b>It works without wifi.</b><br>Save the PDF to your phone before you fly.</li><li><b>No awkward explaining.</b><br>Show the card and the kitchen knows exactly what you eat.</li><li><b>One short email a week.</b><br>One country, one dish, one phrase. Unsubscribe in one click.</li></ul>"""
     return "/free-guide/", page(path="/free-guide/", title=f"Free Vegan Phrase-Card Pack for {N_COUNTRIES} Countries (PDF)",
@@ -508,7 +516,7 @@ def book_block(c, path):
 def buy_box(where=""):
     return f"""<aside class="buybox"><a href="/field-guide/" aria-label="The Vegan Food Travel Field Guide"><img class="cov" src="{FG_IMG}/cover-360.webp" width="360" height="510" alt="Cover of the Vegan Food Travel Field Guide" loading="lazy"></a>
 <div><p class="eyebrow">Offline field guide · {PRICE}</p><h3>Every guide in one PDF, for when you have no signal</h3>
-<p>All {N_COUNTRIES} countries and the trip-planning guides: every dish, phrase and hidden ingredient. 100 pages, {REFUND_DAYS}-day money-back guarantee.</p></div>
+<p>All {N_COUNTRIES} countries and the trip-planning guides: every dish, phrase and hidden ingredient. {EBOOK_PAGES} pages, {REFUND_DAYS}-day money-back guarantee.</p></div>
 <div class="acts"><a class="btn" href="{BUY_URL}">Buy for {PRICE}</a><a class="more" href="/field-guide/">Look inside</a></div></aside>"""
 
 
@@ -521,7 +529,7 @@ def field_guide(countries):
 <section class="fg-top"><img class="cov" src="{FG_IMG}/cover-720.webp" srcset="{FG_IMG}/cover-360.webp 360w, {FG_IMG}/cover-720.webp 720w" sizes="(max-width:720px) 240px, 300px" width="720" height="1020" alt="Cover of the Vegan Food Travel Field Guide" fetchpriority="high">
 <div><p class="eyebrow">Offline PDF · instant download</p>
 <h1>The Vegan Food Travel Field Guide</h1>
-<p class="lead">Everything on this site in one 100-page PDF you can read with no signal: the vegan dishes, what to watch for and the sentence to show your server, for {N_COUNTRIES} countries.</p>
+<p class="lead">Everything on this site in one {EBOOK_PAGES}-page PDF you can read with no signal: the vegan dishes, what to watch for and the sentence to show your server, for {N_COUNTRIES} countries.</p>
 <ul class="ticks"><li>{N_COUNTRIES} countries and {N_LANGS} languages</li><li>Works offline on any phone, tablet or laptop</li><li>Free updates at the same download link</li><li>{REFUND_DAYS}-day money-back guarantee</li></ul>
 <p><span class="price">{PRICE}</span> <a class="btn" href="{BUY_URL}">Buy the PDF</a></p>
 <p class="muted" style="font-size:14px">Secure payment by Stripe. You go straight to the download page.</p></div></section>
@@ -531,7 +539,7 @@ def field_guide(countries):
 <p>The guides stay free online. The field guide is for the moments you need them most and can't load a page: a market with no signal, a long flight, a phone on roaming that costs a fortune. It's also the simplest way to support the site{'. The PDF has no ads' if ADS else ': it has no ads'}, and nobody pays to be included.</p>
 <h2>What's inside</h2>
 <ul><li>{N_COUNTRIES} country chapters: every dish with its vegan label, regions, eating out, shopping and quick answers</li>
-<li>The sentence to show your server in each local language, with pronunciation for Japanese, Greek, Thai, Hindi and Sinhala</li>
+<li>The sentence to show your server in each local language, with pronunciation for {ROMAN_LIST}</li>
 <li>Extra phrases: no butter, no fish sauce, is there meat stock in it?</li>
 <li>How to ask for vegan food anywhere, vegan meals on flights, vegan-friendly accommodation and a packing list</li>
 <li>A5 pages that read well on a phone, and search for any dish or country</li></ul>
@@ -564,7 +572,7 @@ def field_guide(countries):
                                                    "refundType": "https://schema.org/FullRefund",
                                                    "merchantReturnLink": SITE + "/terms/#refunds"}}}
     return "/field-guide/", page(path="/field-guide/", title=f"The Vegan Food Travel Field Guide: {N_COUNTRIES} Countries Offline (PDF)",
-                                 description=f"A 100-page PDF of vegan food in {N_COUNTRIES} countries: dishes, hidden ingredients and local-language phrases, for when you have no signal. {PRICE}.",
+                                 description=f"A {EBOOK_PAGES}-page PDF of vegan food in {N_COUNTRIES} countries: dishes, hidden ingredients and local-language phrases, for when you have no signal. {PRICE}.",
                                  body=body, jsonld=[prod, breadcrumb([("Home", "/"), ("Field Guide", "/field-guide/")])], og=f"{SITE}{FG_IMG}/og.jpg", narrow=True)
 
 
@@ -727,8 +735,8 @@ def faq(countries):
         ]),
         ("The Field Guide (PDF)", [
             ("What is the Field Guide?",
-             f"Every guide on the site in one 100-page PDF you can read with no signal, for {PRICE}. The guides stay free online; the PDF is for markets, flights and roaming.",
-             f'Every guide on the site in one 100-page PDF you can read with no signal, for {PRICE}. The guides stay free online; the PDF is for markets, flights and roaming. <a href="/field-guide/">See what\'s inside</a>.'),
+             f"Every guide on the site in one {EBOOK_PAGES}-page PDF you can read with no signal, for {PRICE}. The guides stay free online; the PDF is for markets, flights and roaming.",
+             f'Every guide on the site in one {EBOOK_PAGES}-page PDF you can read with no signal, for {PRICE}. The guides stay free online; the PDF is for markets, flights and roaming. <a href="/field-guide/">See what\'s inside</a>.'),
             ("How do I get the Field Guide after paying?",
              "Pay securely with Stripe and you go straight to a download page. Bookmark it to download the latest edition again later. Stripe also emails your receipt.",
              "Pay securely with Stripe and you go straight to a download page. Bookmark it to download the latest edition again later. Stripe also emails your receipt."),
@@ -871,9 +879,57 @@ def blog_posts(countries):
     return posts
 
 
+def weekly_posts(countries):
+    """One 'dish of the week' post per Sunday email in data/weekly_log.json, published from that Sunday."""
+    log_path = ROOT / "data/weekly_log.json"
+    if not log_path.exists():
+        return []
+    by = {c["slug"]: c for c in countries}
+    posts, seen = [], set()
+    for row in json.loads(log_path.read_text()):
+        c = by.get(row["country"])
+        if not c or row["date"] > TODAY:
+            continue
+        all_d = c["dishes"] + c.get("more_dishes", [])
+        d = next((x for x in all_d if x["name"] == row["dish"]), None)
+        if not d:
+            continue
+        slug = f"{slugify(d['name'])}-in-{c['slug']}"
+        if slug in seen:
+            continue
+        seen.add(slug)
+        name, tname = c["name"], cap(c["name"])
+        label = d.get("label") or STATUS[d["status"]][0]
+        lang = LANG[c["phrase_lang"]]
+        roman = f'<span class="roman" lang="{lang}-Latn">{e(c["phrase_roman"])}</span>' if c["phrase_roman"] else ""
+        others = [x for x in all_d if x is not d and x["status"] in ("vegan", "usually")][:8]
+        more = "".join(f"""<li><div><span class="badge {STATUS[x['status']][1]}">{e(x.get('label') or STATUS[x['status']][0])}</span></div><div><h4>{e(x['name'])}</h4><p class="local">{e(x['local'])}</p><p>{e(x['note'])}</p></div></li>""" for x in others)
+        local = f" ({d['local']})" if d.get("local") and d["local"] != d["name"] else ""
+        body = f"""<p>{picture(f"{c['slug']}/{d['name']}", f"{d['name']}{local}", '(max-width:760px) 100vw, 760px') if photo(f"{c['slug']}/{d['name']}") else picture(f"{c['slug']}/hero", tname, '(max-width:760px) 100vw, 760px')}</p>
+<h2>The dish</h2>
+<p><span class="badge {STATUS[d['status']][1]}">{e(label)}</span></p>
+<p><b>{e(d['name'])}</b>{f' <i>({e(d["local"])})</i>' if local else ''}. {e(d['note'])}</p>
+<h2>How to order it vegan in {e(name)}</h2>
+<p>Show this to your server, or save it to your phone:</p>
+<p class="phrase" lang="{lang}"><span class="tag">{e(c['phrase_lang'])}</span>{e(c['phrase'])}{roman}</p>
+<h2>What to watch for in {e(name)}</h2>
+<ul class="watch">{''.join(f"<li>{e(w)}</li>" for w in c['watch'])}</ul>
+{f'<h2>More vegan dishes to try in {e(name)}</h2><ul class="more">{more}</ul>' if more else ''}
+<p><a class="btn" href="{country_path(c)}">Read the full {e(tname)} guide</a></p>
+<p class="muted">This post first went out as the Sunday email: one country, one dish, one phrase. Recipes vary between kitchens, so always confirm ingredients where you eat.</p>"""
+        posts.append({"slug": slug, "kicker": "Dish of the week", "date": row["date"], "weekly": True,
+                      "og": og_image(f"{c['slug']}/hero"), "country": c["slug"], "dish": d["name"],
+                      "title": f"Vegan in {c.get('short', name)}: {d['name']}{local} | {BRAND}",
+                      "h1": f"Dish of the week: {d['name']} in {name}",
+                      "description": f"{d['name']}{local} in {name}: {label.lower()}. What it is, how to order it vegan in {c['phrase_lang']}, and what to watch for.",
+                      "lead": f"This week's dish comes from {name}: {d['name']}{local}, {label.lower()}. Here's what it is, how to ask for it, and what else to look for.",
+                      "body": body})
+    return sorted(posts, key=lambda q: q["date"], reverse=True)
+
+
 def blog_post(p, posts):
     path = f"/blog/{p['slug']}/"
-    others = "".join(f'<li><a href="/blog/{q["slug"]}/">{e(q["h1"][0].upper() + q["h1"][1:])}</a></li>' for q in posts if q is not p)
+    others = "".join(f'<li><a href="/blog/{q["slug"]}/">{e(q["h1"][0].upper() + q["h1"][1:])}</a></li>' for q in [q for q in posts if q is not p][:6])
     body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
 <p class="eyebrow">{e(p['kicker'])}</p>
 <h1>{e(p['h1'][0].upper() + p['h1'][1:])}</h1>
@@ -885,18 +941,22 @@ def blog_post(p, posts):
 {cta_block(path)}"""
     art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"][0].upper() + p["h1"][1:], "description": p["description"],
            "inLanguage": "en", "datePublished": p["date"], "dateModified": p["date"], "mainEntityOfPage": SITE + path,
-           "image": f"{SITE}/brand/og.png", "author": person(), "publisher": org()}
+           "image": p.get("og") or f"{SITE}/brand/og.png", "author": person(), "publisher": org()}
     crumbs = breadcrumb([("Home", "/"), ("Blog", "/blog/"), (p["h1"][0].upper() + p["h1"][1:], path)])
-    return path, page(path=path, title=p["title"], description=p["description"], body=body, jsonld=[art, crumbs], narrow=True)
+    return path, page(path=path, title=p["title"], description=p["description"], body=body, jsonld=[art, crumbs], og=p.get("og"), narrow=True)
 
 
 def blog_index(posts):
-    cards = "".join(f"""<li><a class="card" href="/blog/{p['slug']}/"><div class="body"><span class="kicker">{e(p['kicker'])} · {nice_date(p['date'])}</span>
-<span class="name">{e(p['h1'][0].upper() + p['h1'][1:])}</span><span>{e(p['lead'])}</span></div></a></li>""" for p in posts)
+    def card(p):
+        return f"""<li><a class="card" href="/blog/{p['slug']}/"><div class="body"><span class="kicker">{e(p['kicker'])} · {nice_date(p['date'])}</span>
+<span class="name">{e(p['h1'][0].upper() + p['h1'][1:])}</span><span>{e(p['lead'])}</span></div></a></li>"""
+    weekly = [p for p in posts if p.get("weekly")]
+    cards = (f'<h2 id="dish-of-the-week">Dish of the week</h2><p class="muted">From the Sunday email: one country, one dish, one phrase.</p><ul class="grid">{"".join(card(p) for p in weekly)}</ul>' if weekly else "") + \
+            f'<h2 id="round-ups">Round-ups</h2><ul class="grid">{"".join(card(p) for p in posts if not p.get("weekly"))}</ul>'
     body = f"""<p class="crumbs" style="margin-top:28px"><a href="/">Home</a> / Blog</p>
 <h1>The {BRAND} blog</h1>
 <p class="lead">Round-ups and practical notes for eating vegan abroad, drawn from the country guides. New posts arrive alongside the Sunday email.</p>
-<ul class="grid">{cards}</ul>
+{cards}
 <h2>Trip-planning guides</h2><ul>{guide_links(GUIDE_LIST)}</ul>
 {cta_block("/blog/")}"""
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog/", "publisher": org(),
@@ -990,6 +1050,39 @@ def guide_page(g, guides, countries):
     return path, page(path=path, title=g["title"], description=g["description"], body=body, jsonld=[article, crumbs], narrow=True)
 
 
+def write_feed(countries, posts):
+    """RSS 2.0 feed of blog posts and country guides, each with its 1000x1500 pin image, for readers
+    and for Pinterest auto-publish (newest posts first; country guides after)."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    def rfc(iso):
+        return format_datetime(datetime.fromisoformat(iso).replace(hour=12, tzinfo=timezone.utc))
+    items = []
+    for p in posts:
+        items.append((f"blog-{p['slug']}", p["h1"][0].upper() + p["h1"][1:], f"/blog/{p['slug']}/", p["description"], p["date"]))
+    for c in countries:
+        n_ok = sum(1 for d in c["dishes"] + c.get("more_dishes", []) if d["status"] in ("vegan", "usually"))
+        items.append((f"country-{c['slug']}", f"Vegan food in {c['name']}: {n_ok} local dishes and how to ask",
+                      country_path(c), c["summary"], c.get("updated", CONTENT_UPDATED)))
+    out = []
+    for pin, title, path, desc, date in items:
+        img = ROOT / "static/img/pins" / f"{pin}.jpg"
+        if not img.exists():
+            continue
+        url = f"{SITE}/img/pins/{pin}.jpg"
+        out.append(f"""<item><title>{e(title)}</title><link>{SITE}{path}</link><guid isPermaLink="true">{SITE}{path}</guid>
+<pubDate>{rfc(date)}</pubDate><description>{e(desc)}</description>
+<enclosure url="{url}" length="{img.stat().st_size}" type="image/jpeg"/><media:content url="{url}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>""")
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel><title>{BRAND}</title><link>{SITE}/</link><description>{e(DESCRIPTOR)}</description><language>en</language>
+<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+{chr(10).join(out)}
+</channel></rss>
+"""
+    (OUT / "feed.xml").write_text(feed)
+
+
 def build():
     countries = sorted(json.loads((ROOT / "data/countries.json").read_text()), key=lambda c: (c.get("rank") or 99, c["name"]))
     if OUT.exists():
@@ -998,13 +1091,16 @@ def build():
     global N_COUNTRIES, N_LANGS
     N_COUNTRIES = len(countries)
     N_LANGS = len({c["phrase_lang"].split(" (")[0] for c in countries})
+    global ROMAN_LIST
+    langs = list(dict.fromkeys(c["phrase_lang"].replace("Mandarin Chinese", "Mandarin") for c in countries if c["phrase_roman"]))
+    ROMAN_LIST = ", ".join(langs[:-1]) + " and " + langs[-1] if len(langs) > 1 else "".join(langs)
     guides = load_guides()
     global GUIDE_LIST
     GUIDE_LIST = guides
     pages = [home(countries), about(), phrase_cards(countries), free_guide(), thanks(), unsubscribed(),
              contact(), privacy(), terms(), photo_credits(), field_guide(countries), field_guide_thanks(), faq(countries), legal()] + \
             [country_page(c, countries, i) for i, c in enumerate(countries)] + [guide_page(g, guides, countries) for g in guides]
-    posts = blog_posts(countries)
+    posts = sorted(weekly_posts(countries) + blog_posts(countries), key=lambda q: q["date"], reverse=True)
     pages += [blog_index(posts)] + [blog_post(p, posts) for p in posts]
     for path, content in pages:
         target = OUT / "index.html" if path == "/" else OUT / path.strip("/") / "index.html"
@@ -1017,6 +1113,7 @@ def build():
     lastmod.update({f"/blog/{p['slug']}/": p["date"] for p in posts})
     sm = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod.get(p, CONTENT_UPDATED)}</lastmod></url>" for p in indexable)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
+    write_feed(countries, posts)
     (OUT / "robots.txt").write_text(ROBOTS)
     headers = HEADERS
     if ADS:

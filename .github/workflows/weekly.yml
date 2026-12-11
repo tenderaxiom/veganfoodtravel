@@ -1,0 +1,34 @@
+name: Weekly dish-of-the-week post
+# Every Sunday before the Sunday email (sent around 12:41-13:41 UTC): log this week's dish in
+# data/weekly_log.json, make its Pinterest image, and push. The push rebuilds the site on
+# Cloudflare Pages, which publishes the post at /blog/ and adds it to /feed.xml (Pinterest auto-publish).
+on:
+  schedule:
+    - cron: "5 11 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Log this week's dish
+        run: python scripts/emails.py logweek
+      - name: Make Pinterest images
+        run: python scripts/make_pins.py
+      - name: Commit and push
+        run: |
+          git config user.name "Vegan Food Travel bot"
+          git config user.email "hello@veganfoodtravel.com"
+          git add data/weekly_log.json static/img/pins
+          git diff --cached --quiet || (git commit -m "Weekly post: $(python -c "import json;print(json.load(open('data/weekly_log.json'))[-1]['week'])")" && git pull --rebase && git push)
+      - name: Build, wait for Cloudflare Pages, then notify search engines
+        run: |
+          python build.py
+          sleep 180
+          python scripts/indexnow.py

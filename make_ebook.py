@@ -22,7 +22,8 @@ OUT = ROOT / "static/files" / EBOOK_TOKEN / "vegan-food-travel-field-guide.pdf"
 e = html.escape
 LANG = {"French": "fr", "Spanish": "es", "Spanish (Mexico)": "es-MX", "Italian": "it", "Turkish": "tr",
         "German": "de", "Japanese": "ja", "Greek": "el", "English": "en", "Thai": "th",
-        "Sinhala": "si", "Hindi": "hi", "Portuguese": "pt-PT", "Vietnamese": "vi", "Indonesian": "id"}
+        "Sinhala": "si", "Hindi": "hi", "Portuguese": "pt-PT", "Vietnamese": "vi", "Indonesian": "id",
+        "Mandarin Chinese": "zh-CN", "Cantonese": "zh-HK", "Malay": "ms", "Arabic": "ar", "German (Austria)": "de-AT", "Dutch": "nl"}
 STATUS = {"vegan": ("Vegan by tradition", "#2F6B45"), "usually": ("Usually vegan: check", "#5c8f3a"),
           "ask": ("Ask for it vegan", "#b57a14"), "no": ("Not vegan as standard", "#9b3b2e")}
 
