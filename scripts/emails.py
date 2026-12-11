@@ -109,7 +109,7 @@ def welcome(step, token):
                   p("If you'd rather not, the unsubscribe link is at the bottom of every email. No hard feelings."),
                   btn("Browse all the country guides", f"{SITE}/#countries"),
                   p("Richard"),
-                  p("P.S. If you'd like every guide offline for when you have no signal, there's a 100-page PDF field guide for US$9. Buying it keeps the site free and ad-free: " + SITE + "/field-guide/")]
+                  p("P.S. If you'd like every guide offline for when you have no signal, there's a 100-page PDF field guide for US$9. Buying it helps keep the guides free: " + SITE + "/field-guide/")]
     return wrap(s, pre, blocks, token)
 
 

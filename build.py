@@ -38,6 +38,13 @@ TODAY = date.today().isoformat()
 CONTENT_UPDATED = "2026-12-01"
 LEGAL_UPDATED = "2026-12-11"   # privacy, terms and legal pages
 BLOG_DATE = "2026-12-11"       # first blog posts and the FAQ page
+# Google AdSense: paste the publisher ID ("ca-pub-" + 16 digits) to switch ads on. Empty = no ads anywhere.
+# Turning it on adds the ad code (Auto ads), ads.txt, the CSP hosts Google needs, and the advertising
+# sections of the privacy policy and legal page. Ads are kept off sales, sign-up and legal pages.
+ADSENSE_CLIENT = ""
+ADS = ADSENSE_CLIENT.startswith("ca-pub-")
+NO_ADS_PATHS = {"/field-guide/", "/field-guide/thanks/", "/free-guide/", "/thanks/", "/unsubscribed/", "/privacy/", "/terms/",
+                "/legal/", "/contact/", "/photo-credits/", "/404"}
 POSTAL = "21 Queen Street, Auckland CBD, Auckland 1010, New Zealand"  # same public address as the email footer
 
 
@@ -241,6 +248,15 @@ def cta_block(source, country=""):
 </section>"""
 
 
+def adsense_head(path):
+    if not ADS:
+        return ""
+    tag = f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n'
+    if path not in NO_ADS_PATHS:
+        tag += f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
+    return tag
+
+
 def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, hero="", narrow=False):
     canonical = SITE + path
     robots = "index,follow,max-image-preview:large" if indexable else "noindex,follow"
@@ -253,7 +269,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 <meta charset="utf-8">
 <script data-cfasync="false">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrldco.com/NjA5NDcy.js?t=609472";document.head.appendChild(s);}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title>
+{adsense_head(path)}<title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta name="robots" content="{robots}">
 {canon_tag}
@@ -512,7 +528,7 @@ def field_guide(countries):
 <div class="prose">
 <h2 id="look-inside">Look inside</h2><ul class="inside">{inside}</ul>
 <h2>Why buy it if the guides are free?</h2>
-<p>The guides stay free online. The field guide is for the moments you need them most and can't load a page: a market with no signal, a long flight, a phone on roaming that costs a fortune. It's also the simplest way to support the site: it has no ads, and nobody pays to be included.</p>
+<p>The guides stay free online. The field guide is for the moments you need them most and can't load a page: a market with no signal, a long flight, a phone on roaming that costs a fortune. It's also the simplest way to support the site{'. The PDF has no ads' if ADS else ': it has no ads'}, and nobody pays to be included.</p>
 <h2>What's inside</h2>
 <ul><li>{N_COUNTRIES} country chapters: every dish with its vegan label, regions, eating out, shopping and quick answers</li>
 <li>The sentence to show your server in each local language, with pronunciation for Japanese, Greek, Thai, Hindi and Sinhala</li>
@@ -615,6 +631,13 @@ def contact():
 
 
 def privacy():
+    ADS_PRIVACY = (f"""<h2 id="advertising">Advertising</h2><p>Some pages show ads served by Google AdSense. Ads help keep the guides free.</p>
+<ul><li>Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or other websites.</li>
+<li>Google's use of advertising cookies lets it and its partners serve ads to you based on your visits to this site and/or other sites on the internet.</li>
+<li>You can opt out of personalised advertising in <a href="https://adssettings.google.com/" rel="nofollow">Google Ads Settings</a>, or opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>.</li>
+<li>If you are in the UK, the EU or Switzerland, you are asked for consent before personalised ads are shown, and you can change your choice at any time.</li>
+<li>Read <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.</li></ul>
+<p>Ads are never shown on the Field Guide, sign-up or legal pages, and advertisers never decide what the guides recommend.</p>""" if ADS else "")
     body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / <a href="/legal/">Legal</a> / Privacy</p><h1>Privacy</h1><p class="meta">Last updated {nice_date(LEGAL_UPDATED)}</p>
 <p>{BRAND} collects as little as possible. This page explains what, why, and your choices.</p>
 <h2 id="who">Who is responsible</h2><p>{BRAND} is run by {AUTHOR} in New Zealand. For anything about your information, email <a href="mailto:{EMAIL}">{EMAIL}</a> or write to {POSTAL}.</p>
@@ -626,7 +649,7 @@ def privacy():
 <li>Stripe shares with me what is needed to run the sale: your name, email address, country, the amount and the date. Stripe's own use of your data is covered by the <a href="https://stripe.com/privacy" rel="nofollow">Stripe privacy policy</a>.</li>
 <li>I keep purchase records for as long as New Zealand tax law requires (currently seven years), and use your email only to deal with your purchase, such as a refund or a question you send me.</li></ul>
 <h2>Analytics</h2><p>The site uses Cloudflare Web Analytics, which counts visits without cookies and without tracking you across sites.</p>
-<h2 id="cookies">Cookies and partner links</h2><p>The site itself sets no cookies. Pages load a script from Travelpayouts, the affiliate network I use, which turns links to booking sites such as GetYourGuide and Booking.com into partner links. When you click one, Travelpayouts and the booking site may use cookies to record that the booking came from this site, so I can earn a commission at no cost to you. The site also counts partner-link clicks (which page, which brand), without any personal details.</p>
+{ADS_PRIVACY}<h2 id="cookies">Cookies and partner links</h2><p>{"The site itself sets no cookies, but the Google ads described above do." if ADS else "The site itself sets no cookies."} Pages load a script from Travelpayouts, the affiliate network I use, which turns links to booking sites such as GetYourGuide and Booking.com into partner links. When you click one, Travelpayouts and the booking site may use cookies to record that the booking came from this site, so I can earn a commission at no cost to you. The site also counts partner-link clicks (which page, which brand), without any personal details.</p>
 <h2>Where your information is stored</h2><p>Cloudflare, Resend and Stripe run their services from data centres outside New Zealand, including in the United States, so your details may be stored there. Each provider handles them under its own published privacy and security terms, and only to provide its service to this site.</p>
 <h2>Your rights</h2><p>You can ask to see, correct or delete your information at any time by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are in New Zealand, the Privacy Act 2020 applies; in the UK or EU, the GDPR. You can complain to your local privacy regulator; in New Zealand that is the Office of the Privacy Commissioner.</p></div>"""
     return "/privacy/", page(path="/privacy/", title="Privacy Policy", description=f"How {BRAND} handles your information.", body=body, narrow=True)
@@ -738,8 +761,9 @@ def faq(countries):
 
 def legal():
     rows = [("Privacy policy", "/privacy/", "What is collected when you sign up or buy, who processes it, and your rights."),
-            ("Cookies", "/privacy/#cookies", "The site sets no cookies of its own; partner links may, only when you click one."),
+            ("Cookies", "/privacy/#cookies", "Google ads use cookies; you can choose how they are used." if ADS else "The site sets no cookies of its own; partner links may, only when you click one."),
             ("Terms of use", "/terms/", "The rules for using the site, the phrase cards and the Field Guide."),
+            *([("Advertising", "/privacy/#advertising", "How Google AdSense ads work on this site and how to opt out of personalised ads.")] if ADS else []),
             ("Affiliate disclosure", "/terms/#affiliates", "How partner links work and why they never decide what is recommended."),
             ("Refund policy", "/terms/#refunds", f"Full refund on the Field Guide within {REFUND_DAYS} days. Nothing to return."),
             ("Food and allergy disclaimer", "/terms/#information", "The guides are general information; always confirm ingredients where you eat."),
@@ -994,7 +1018,16 @@ def build():
     sm = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod.get(p, CONTENT_UPDATED)}</lastmod></url>" for p in indexable)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
     (OUT / "robots.txt").write_text(ROBOTS)
-    (OUT / "_headers").write_text(HEADERS)
+    headers = HEADERS
+    if ADS:
+        g = "https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://partner.googleadservices.com https://www.googletagservices.com https://fundingchoicesmessages.google.com https://www.google.com https://*.gstatic.com https://*.doubleclick.net"
+        headers = (headers.replace("img-src 'self' data:", "img-src 'self' data: https:")
+                   .replace("script-src 'self' 'unsafe-inline'", f"script-src 'self' 'unsafe-inline' {g}")
+                   .replace("connect-src 'self'", f"connect-src 'self' {g}")
+                   .replace("style-src 'unsafe-inline'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com")
+                   .replace("frame-ancestors 'none'", f"frame-src {g} https://*.google.com; frame-ancestors 'none'"))
+        (OUT / "ads.txt").write_text(f"google.com, {ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
+    (OUT / "_headers").write_text(headers)
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
     (OUT / "404.html").write_text(page(path="/404", title="Page not found", description="Page not found.",
                                        body='<div style="padding:80px 0"><h1>Page not found</h1><p><a class="btn" href="/#countries">See all countries</a></p></div>',
