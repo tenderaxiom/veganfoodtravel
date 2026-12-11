@@ -49,6 +49,106 @@
   "slug": "australia-hero",
   "w": 1920
  },
+ "austria/Bread rolls and pretzels": {
+  "author": "Kobako",
+  "file": "Kaisersemmel-.jpg",
+  "h": 1743,
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaisersemmel-.jpg",
+  "slug": "austria-bread-rolls-and-pretzels",
+  "w": 1920
+ },
+ "austria/Roast chestnuts": {
+  "author": "Manfred Werner - User:Tsui",
+  "file": "Maronibrater Nov2006.jpg",
+  "h": 1068,
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Maronibrater_Nov2006.jpg",
+  "slug": "austria-roast-chestnuts",
+  "w": 1424
+ },
+ "austria/Runner-bean salad": {
+  "author": "Benreis",
+  "file": "Käferbohnen Salat Wien.jpg",
+  "h": 1440,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%A4ferbohnen_Salat_Wien.jpg",
+  "slug": "austria-runner-bean-salad",
+  "w": 1920
+ },
+ "austria/Viennese potato salad": {
+  "author": "jules",
+  "file": "Warm kipfler potato salad.jpg",
+  "h": 941,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Warm_kipfler_potato_salad.jpg",
+  "slug": "austria-viennese-potato-salad",
+  "w": 1504
+ },
+ "austria/hero": {
+  "author": "Julius_Silver",
+  "file": "Hallstatt Austria Bergsee Lake Alpine Summer.jpg",
+  "h": 1099,
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Hallstatt_Austria_Bergsee_Lake_Alpine_Summer.jpg",
+  "slug": "austria-hero",
+  "w": 1920
+ },
+ "china/Dry-fried green beans": {
+  "author": "Yunseul1118",
+  "file": "干煸四季豆.jpg",
+  "h": 2048,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%B2%E7%85%B8%E5%9B%9B%E5%AD%A3%E8%B1%86.jpg",
+  "slug": "china-dry-fried-green-beans",
+  "w": 1365
+ },
+ "china/Earth's three treasures": {
+  "author": "Paularis",
+  "file": "지삼선.jpg",
+  "h": 1440,
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%EC%A7%80%EC%82%BC%EC%84%A0.jpg",
+  "slug": "china-earth-s-three-treasures",
+  "w": 1920
+ },
+ "china/Fish-fragrant aubergine": {
+  "author": "Ewan-M of Flickr",
+  "file": "Yuxiangqiezi.jpg",
+  "h": 1280,
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yuxiangqiezi.jpg",
+  "slug": "china-fish-fragrant-aubergine",
+  "w": 1920
+ },
+ "china/Stir-fried seasonal greens": {
+  "author": "Ralff Nestor Nacor",
+  "file": "Stir Fried Bok Choy, Aug 2025.jpg",
+  "h": 1446,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stir_Fried_Bok_Choy,_Aug_2025.jpg",
+  "slug": "china-stir-fried-seasonal-greens",
+  "w": 1920
+ },
+ "china/hero": {
+  "author": "Velatrix",
+  "file": "Great Wall of China July 2006.JPG",
+  "h": 1437,
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
+  "slug": "china-hero",
+  "w": 1920
+ },
  "france/Lentil salad": {
   "author": "Jessica Spengler",
   "file": "Puy lentils wooden bowl.jpg",
@@ -257,6 +357,36 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Decorative_Vegetables_(Unsplash).jpg",
   "slug": "home-hero",
+  "w": 1920
+ },
+ "hong-kong/Plain rice noodle rolls": {
+  "author": "No machine-readable author provided. GS417~commonswiki assumed (based on copyright claims).",
+  "file": "GD Rice Product 1.JPG",
+  "h": 960,
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:GD_Rice_Product_1.JPG",
+  "slug": "hong-kong-plain-rice-noodle-rolls",
+  "w": 1280
+ },
+ "hong-kong/Tofu pudding": {
+  "author": "Battlesnake1",
+  "file": "Peanut Douhua.jpg",
+  "h": 1440,
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Peanut_Douhua.jpg",
+  "slug": "hong-kong-tofu-pudding",
+  "w": 1920
+ },
+ "hong-kong/hero": {
+  "author": "Diego Delso",
+  "file": "Vista del Puerto de Victoria desde Sky100, Hong Kong, 2013-08-09, DD 10.JPG",
+  "h": 1274,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vista_del_Puerto_de_Victoria_desde_Sky100,_Hong_Kong,_2013-08-09,_DD_10.JPG",
+  "slug": "hong-kong-hero",
   "w": 1920
  },
  "india/Cauliflower and potato": {
@@ -499,6 +629,36 @@
   "slug": "japan-hero",
   "w": 1920
  },
+ "malaysia/Cendol": {
+  "author": "Xlr8ion",
+  "file": "Cendol in Penang.jpg",
+  "h": 3840,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cendol_in_Penang.jpg",
+  "slug": "malaysia-cendol",
+  "w": 1920
+ },
+ "malaysia/Thosai": {
+  "author": "Drywontonmee at en.wikipedia",
+  "file": "Masala Thosai.jpg",
+  "h": 1658,
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Masala_Thosai.jpg",
+  "slug": "malaysia-thosai",
+  "w": 1920
+ },
+ "malaysia/hero": {
+  "author": "James Kerwin from Tbilisi",
+  "file": "The Twins SE Asia 2019 (49171985716).jpg",
+  "h": 1280,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg",
+  "slug": "malaysia-hero",
+  "w": 1920
+ },
  "mexico/Beans": {
   "author": "Joshua Ramírez",
   "file": "Olla de frijoles .jpg",
@@ -568,6 +728,26 @@
   "page": "https://commons.wikimedia.org/wiki/File:Oaxaca_City_street.jpg",
   "slug": "mexico-hero",
   "w": 1214
+ },
+ "netherlands/Vegetables with peanut sauce": {
+  "author": "Timothy A. Gonsalves",
+  "file": "Gado Gado PTG Gourmet IITMandi Nov17 D72 3256.jpg",
+  "h": 1280,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gado_Gado_PTG_Gourmet_IITMandi_Nov17_D72_3256.jpg",
+  "slug": "netherlands-vegetables-with-peanut-sauce",
+  "w": 1920
+ },
+ "netherlands/hero": {
+  "author": "Basile Morin",
+  "file": "Water reflection of canal houses at blue hour in Damrak Amsterdam the Netherlands.jpg",
+  "h": 1536,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_canal_houses_at_blue_hour_in_Damrak_Amsterdam_the_Netherlands.jpg",
+  "slug": "netherlands-hero",
+  "w": 1920
  },
  "new-zealand/Feijoas": {
   "author": "Sarang",
@@ -667,6 +847,56 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lissabon_-_Alfama_-_Largo_Santa_Luzia_-_Streetcar_-_1.jpg",
   "slug": "portugal-hero",
+  "w": 1920
+ },
+ "saudi-arabia/Dates": {
+  "author": "Suliman Al-Kurishan from Unaizah , Saudi Arabia",
+  "file": "Date City in Buraidah 5.JPG",
+  "h": 1275,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Date_City_in_Buraidah_5.JPG",
+  "slug": "saudi-arabia-dates",
+  "w": 1920
+ },
+ "saudi-arabia/Falafel": {
+  "author": "Bahnfrend",
+  "file": "4pcs Falafel, Petra Restaurant, 2026 (01).jpg",
+  "h": 1440,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:4pcs_Falafel,_Petra_Restaurant,_2026_(01).jpg",
+  "slug": "saudi-arabia-falafel",
+  "w": 1920
+ },
+ "saudi-arabia/Hummus": {
+  "author": "Beyrouthhh at English Wikipedia",
+  "file": "Lebanese style hummus.jpg",
+  "h": 1080,
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lebanese_style_hummus.jpg",
+  "slug": "saudi-arabia-hummus",
+  "w": 1920
+ },
+ "saudi-arabia/Slow-cooked broad beans": {
+  "author": "Contrapunctus-1",
+  "file": "Foul with tahina and pita bread at Agasi, Lajpat Nagar, Delhi (2025-10-04).jpg",
+  "h": 1440,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Foul_with_tahina_and_pita_bread_at_Agasi,_Lajpat_Nagar,_Delhi_(2025-10-04).jpg",
+  "slug": "saudi-arabia-slow-cooked-broad-beans",
+  "w": 1920
+ },
+ "saudi-arabia/hero": {
+  "author": "Fawaz alsharif",
+  "file": "Historical Jeddah.jpg",
+  "h": 1281,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Historical_Jeddah.jpg",
+  "slug": "saudi-arabia-hero",
   "w": 1920
  },
  "spain/Chickpeas with spinach": {
@@ -907,6 +1137,66 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg",
   "slug": "turkey-hero",
+  "w": 1920
+ },
+ "united-arab-emirates/Falafel wrap": {
+  "author": "Levi Meir Clancy",
+  "file": "Falafel and samun sandwich Erbil, the Kurdistan Region DSF4363.jpg",
+  "h": 1280,
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Falafel_and_samun_sandwich_Erbil,_the_Kurdistan_Region_DSF4363.jpg",
+  "slug": "united-arab-emirates-falafel-wrap",
+  "w": 1920
+ },
+ "united-arab-emirates/Hummus": {
+  "author": "Orenrosenfeld",
+  "file": "Hummus plate.jpg",
+  "h": 1440,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hummus_plate.jpg",
+  "slug": "united-arab-emirates-hummus",
+  "w": 1920
+ },
+ "united-arab-emirates/Red pepper and walnut dip": {
+  "author": "Karen and Brad Emerson",
+  "file": "Muhumarra w foccacia (3967177145).jpg",
+  "h": 1614,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Muhumarra_w_foccacia_(3967177145).jpg",
+  "slug": "united-arab-emirates-red-pepper-and-walnut-dip",
+  "w": 1920
+ },
+ "united-arab-emirates/Slow-cooked broad beans": {
+  "author": "Marsupium",
+  "file": "Foul Mohamed Ahmed - foul.jpg",
+  "h": 2560,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Foul_Mohamed_Ahmed_-_foul.jpg",
+  "slug": "united-arab-emirates-slow-cooked-broad-beans",
+  "w": 1920
+ },
+ "united-arab-emirates/Tabbouleh": {
+  "author": "cyclonebill",
+  "file": "Flickr - cyclonebill - Tabbouleh.jpg",
+  "h": 1440,
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg",
+  "slug": "united-arab-emirates-tabbouleh",
+  "w": 1920
+ },
+ "united-arab-emirates/hero": {
+  "author": "Jpbowen",
+  "file": "Burj Khalifa from the sea, Dubai.jpg",
+  "h": 1440,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_from_the_sea,_Dubai.jpg",
+  "slug": "united-arab-emirates-hero",
   "w": 1920
  },
  "united-kingdom/Baked beans on toast": {
