@@ -26,7 +26,10 @@ jobs:
           git config user.name "Vegan Food Travel bot"
           git config user.email "hello@veganfoodtravel.com"
           git add data/weekly_log.json static/img/pins
-          git diff --cached --quiet || (git commit -m "Weekly post: $(python -c "import json;print(json.load(open('data/weekly_log.json'))[-1]['week'])")" && git pull --rebase && git push)
+          WEEK=$(python -c "import json;print(json.load(open('data/weekly_log.json'))[-1]['week'])")
+          # Always commit on Sunday (empty if nothing changed) so Cloudflare Pages rebuilds and publishes the post.
+          git diff --cached --quiet && git commit --allow-empty -m "Weekly rebuild: $WEEK" || git commit -m "Weekly post: $WEEK"
+          git pull --rebase && git push
       - name: Build, wait for Cloudflare Pages, then notify search engines
         run: |
           python build.py
