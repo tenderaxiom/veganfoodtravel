@@ -41,7 +41,7 @@ BLOG_DATE = "2026-12-11"       # first blog posts and the FAQ page
 # Google AdSense: paste the publisher ID ("ca-pub-" + 16 digits) to switch ads on. Empty = no ads anywhere.
 # Turning it on adds the ad code (Auto ads), ads.txt, the CSP hosts Google needs, and the advertising
 # sections of the privacy policy and legal page. Ads are kept off sales, sign-up and legal pages.
-ADSENSE_CLIENT = ""
+ADSENSE_CLIENT = "ca-pub-5612486170757462"
 ADS = ADSENSE_CLIENT.startswith("ca-pub-")
 NO_ADS_PATHS = {"/field-guide/", "/field-guide/thanks/", "/free-guide/", "/thanks/", "/unsubscribed/", "/privacy/", "/terms/",
                 "/legal/", "/contact/", "/photo-credits/", "/404"}
