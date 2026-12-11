@@ -4215,7 +4215,8 @@
     ],
     "book_city": "Chengdu",
     "rank": null,
-    "arrivals_m": null
+    "arrivals_m": null,
+    "updated": "2026-12-11"
   },
   {
     "slug": "hong-kong",
@@ -4412,7 +4413,8 @@
     ],
     "book_city": "Hong Kong",
     "rank": null,
-    "arrivals_m": null
+    "arrivals_m": null,
+    "updated": "2026-12-11"
   },
   {
     "slug": "malaysia",
@@ -4615,7 +4617,8 @@
     ],
     "book_city": "Penang",
     "rank": null,
-    "arrivals_m": null
+    "arrivals_m": null,
+    "updated": "2026-12-11"
   },
   {
     "slug": "united-arab-emirates",
@@ -4822,7 +4825,8 @@
     ],
     "book_city": "Dubai",
     "rank": null,
-    "arrivals_m": null
+    "arrivals_m": null,
+    "updated": "2026-12-11"
   },
   {
     "slug": "saudi-arabia",
@@ -5014,7 +5018,8 @@
     ],
     "book_city": "Riyadh",
     "rank": null,
-    "arrivals_m": null
+    "arrivals_m": null,
+    "updated": "2026-12-11"
   },
   {
     "slug": "austria",
@@ -5210,7 +5215,8 @@
     ],
     "book_city": "Vienna",
     "rank": null,
-    "arrivals_m": null
+    "arrivals_m": null,
+    "updated": "2026-12-11"
   },
   {
     "slug": "netherlands",
@@ -5399,6 +5405,7 @@
     ],
     "book_city": "Amsterdam",
     "rank": null,
-    "arrivals_m": null
+    "arrivals_m": null,
+    "updated": "2026-12-11"
   }
 ]

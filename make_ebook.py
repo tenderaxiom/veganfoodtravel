@@ -141,10 +141,11 @@ img.hero{{width:100%;height:46mm;object-fit:cover;border-radius:8px;margin:6px 0
 .badge{{display:inline-block;color:#fff;font-size:7pt;font-weight:700;padding:1px 6px;border-radius:9px;margin-right:5px;vertical-align:1px}}
 ul.dishes{{list-style:none;padding:0}}ul.dishes li{{margin:0 0 7px;break-inside:avoid}}ul.key{{list-style:none;padding:0}}
 .card{{background:#2F6B45;color:#fff;border-radius:10px;padding:10px 12px;margin:10px 0;break-inside:avoid}}.tag{{font-size:7pt;text-transform:uppercase;letter-spacing:.1em;opacity:.85}}
-.phrase{{font-size:12.5pt;margin:4px 0}}.card .roman{{opacity:.9;margin:0}}.roman{{font-size:8.5pt;color:#555}}
+.phrase{{font-size:12.5pt;margin:4px 0}}.card .roman{{color:#e8f0ea;margin:0}}.roman{{font-size:8.5pt;color:#555}}
 table{{width:100%;border-collapse:collapse;margin:6px 0;break-inside:avoid}}td,th{{border-top:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top;font-size:8.8pt}}
 table.glance td{{border:0;background:#F1EFE6;width:33%}}blockquote{{margin:8px 0;padding:6px 10px;border-left:3px solid #E9A23B;font-style:italic}}
 ol.toc{{columns:2}}
+[lang="ar"]{{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}}[lang="zh-CN"]{{font-family:"Noto Sans CJK SC",sans-serif}}[lang="zh-HK"]{{font-family:"Noto Sans CJK HK",sans-serif}}
 </style></head><body>{''.join(parts)}</body></html>"""
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
         f.write(doc)
@@ -153,6 +154,9 @@ ol.toc{{columns:2}}
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
                     f"--print-to-pdf={OUT}", f"file://{f.name}"], check=True, capture_output=True)
     print("wrote", OUT, OUT.stat().st_size, "bytes")
+    pages = len(re.findall(rb"/Type\s*/Page[^s]", OUT.read_bytes()))
+    (ROOT / "data/ebook_meta.json").write_text(json.dumps({"pages": pages}) + "\n")
+    print("pages", pages)
 
 
 if __name__ == "__main__":

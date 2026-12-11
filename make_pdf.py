@@ -48,6 +48,7 @@ def main():
 .cover{{background:linear-gradient(160deg,#2f6b45,#1d3f2b);color:#fff}}.cover .logo svg{{height:18mm;background:#fbfaf6;border-radius:4mm;padding:2mm 4mm}}
 .cover h1{{font-family:Georgia,serif;font-size:46pt;margin:40mm 0 4mm}}.cover .sub{{font-size:16pt;color:#d9e8de;margin:0 0 14mm}}
 .cover ol{{columns:2;font-size:14pt;line-height:2}}.cover ol span{{color:#bfe3c9;font-size:11pt}}.cover .foot{{color:#d9e8de;border-color:#3d6b4f}}
+[lang="ar"]{{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}}[lang="zh-CN"]{{font-family:"Noto Sans CJK SC",sans-serif}}[lang="zh-HK"]{{font-family:"Noto Sans CJK HK",sans-serif}}
 </style></head><body>{cover}{''.join(pages)}</body></html>"""
     out = ROOT / "static/free/vegan-phrase-cards.pdf"
     out.parent.mkdir(parents=True, exist_ok=True)

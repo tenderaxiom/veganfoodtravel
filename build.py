@@ -19,7 +19,7 @@ GUIDE_LIST = []
 BUY_URL = "https://buy.stripe.com/aFa6oH0LJ5GL1Iy4nI0sU08"
 EBOOK_PATH = "/files/f7c2a9e41b6d4e08a3c5/vegan-food-travel-field-guide.pdf"
 PRICE = "US$9"
-FG_IMG = "/img/field-guide"  # cover and sample pages rendered from the PDF (make_ebook.py)
+FG_IMG = "/img/field-guide/v2"  # cover and sample pages rendered from the PDF (make_ebook.py)
 N_COUNTRIES = 0
 REFUND_DAYS = 14  # Field Guide money-back window (stated on /field-guide/ and /terms/)
 # Digital download: delivered instantly by link, free, anywhere. Google needs explicit countries.
@@ -201,7 +201,7 @@ table.phrases .roman{display:block;font-size:14px;opacity:.75;margin-top:2px}
 .faq h3{font-size:19px;margin:20px 0 4px}.faq p{margin:0}
 .watch{background:var(--card);border-left:5px solid var(--accent);border-radius:12px;padding:18px 22px 18px 40px;box-shadow:var(--shadow)}.watch li{margin:6px 0}
 .phrase{position:relative;background:#fffdf7;border:2px dashed var(--brand);border-radius:18px;padding:26px 26px 22px;font-size:clamp(19px,2.4vw,23px);line-height:1.55;box-shadow:var(--shadow)}
-[lang="ar"]{direction:rtl;text-align:right}[lang="ar-Latn"]{direction:ltr;text-align:left}
+.post-photo img{width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:16px}[lang="ar"]{direction:rtl;text-align:right}[lang="ar-Latn"]{direction:ltr;text-align:left}
 .phrase .roman{display:block;font-size:15px;color:var(--muted);margin-top:10px}.phrase .tag{position:absolute;top:-13px;left:20px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
 .cta{background:linear-gradient(135deg,#2f6b45,#24553a);color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px);margin:56px 0;display:grid;gap:24px;grid-template-columns:1.2fr 1fr;align-items:center;box-shadow:var(--shadow)}
 .cta h2{margin:0 0 8px;color:#fff}.cta p{color:#e3eee6;margin:0}.cta .pack{background:#fffdf7;color:var(--ink);border-radius:16px;padding:18px;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.25)}
@@ -905,7 +905,7 @@ def weekly_posts(countries):
         others = [x for x in all_d if x is not d and x["status"] in ("vegan", "usually")][:8]
         more = "".join(f"""<li><div><span class="badge {STATUS[x['status']][1]}">{e(x.get('label') or STATUS[x['status']][0])}</span></div><div><h4>{e(x['name'])}</h4><p class="local">{e(x['local'])}</p><p>{e(x['note'])}</p></div></li>""" for x in others)
         local = f" ({d['local']})" if d.get("local") and d["local"] != d["name"] else ""
-        body = f"""<p>{picture(f"{c['slug']}/{d['name']}", f"{d['name']}{local}", '(max-width:760px) 100vw, 760px') if photo(f"{c['slug']}/{d['name']}") else picture(f"{c['slug']}/hero", tname, '(max-width:760px) 100vw, 760px')}</p>
+        body = f"""<p class="post-photo">{picture(f"{c['slug']}/{d['name']}", f"{d['name']}{local}", '(max-width:760px) 100vw, 760px') if photo(f"{c['slug']}/{d['name']}") else picture(f"{c['slug']}/hero", tname, '(max-width:760px) 100vw, 760px')}</p>
 <h2>The dish</h2>
 <p><span class="badge {STATUS[d['status']][1]}">{e(label)}</span></p>
 <p><b>{e(d['name'])}</b>{f' <i>({e(d["local"])})</i>' if local else ''}. {e(d['note'])}</p>
@@ -1111,6 +1111,7 @@ def build():
                 ["/faq/", "/legal/", "/blog/"] + [f"/blog/{p['slug']}/" for p in posts]
     lastmod = {"/privacy/": LEGAL_UPDATED, "/terms/": LEGAL_UPDATED, "/legal/": LEGAL_UPDATED, "/faq/": BLOG_DATE, "/blog/": max(p["date"] for p in posts)}
     lastmod.update({f"/blog/{p['slug']}/": p["date"] for p in posts})
+    lastmod.update({country_path(c): c["updated"] for c in countries if c.get("updated")})
     sm = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod.get(p, CONTENT_UPDATED)}</lastmod></url>" for p in indexable)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
     write_feed(countries, posts)
