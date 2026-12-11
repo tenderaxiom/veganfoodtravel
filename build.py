@@ -35,6 +35,9 @@ TODAY = date.today().isoformat()
 # Date the content last really changed. Bump it (or set "updated" on a country) when you edit content,
 # so "Updated" dates and the sitemap stay honest instead of changing on every rebuild.
 CONTENT_UPDATED = "2026-12-01"
+LEGAL_UPDATED = "2026-12-11"   # privacy, terms and legal pages
+BLOG_DATE = "2026-12-11"       # first blog posts and the FAQ page
+POSTAL = "21 Queen Street, Auckland CBD, Auckland 1010, New Zealand"  # same public address as the email footer
 
 
 def nice_date(iso):
@@ -183,7 +186,7 @@ table.phrases .roman{display:block;font-size:14px;opacity:.75;margin-top:2px}
 .cta .pack b{font-family:var(--serif);font-size:20px}.cta .pack li{font-size:14px;margin:4px 0}
 @media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pack{display:none}}
 form.signup{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}form.signup input[type=email]{flex:1 1 240px;padding:14px 16px;border-radius:999px;border:0;font-size:16px}
-form.signup .consent{flex-basis:100%;font-size:13.5px;color:#d8e6dc;display:flex;gap:8px;align-items:flex-start}form.signup .consent input{margin-top:4px}
+form.signup .consent{flex-basis:100%;font-size:13.5px;color:#d8e6dc;display:flex;gap:8px;align-items:flex-start}form.signup .consent input{margin-top:4px}form.signup .consent a{color:#fff;text-decoration:underline}.light form.signup .consent a{color:var(--brand)}
 form.signup .btn{background:var(--accent);color:#1d2a22!important;box-shadow:none}form.signup .btn:hover{background:#f2b453}
 .light form.signup input[type=email]{border:2px solid var(--line)}.light form.signup .consent{color:var(--muted)}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
@@ -198,7 +201,7 @@ form.signup .btn{background:var(--accent);color:#1d2a22!important;box-shadow:non
 .prose h2{margin-top:40px}.prose li{margin:6px 0}
 .cards-print{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 footer.site{background:#1d2a22;color:#c9d6cd;margin-top:80px;padding:44px 0 30px;font-size:15px}
-footer.site a{color:#e8f0ea}footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}footer.site h2{color:#fff;margin:0 0 8px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+footer.site a{color:#e8f0ea}footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer.site h2{color:#fff;margin:0 0 8px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
 footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin:5px 0}footer.site .fine{border-top:1px solid #2f3d34;margin-top:28px;padding-top:16px;font-size:13px;color:#9fb0a5}
 @media(max-width:720px){footer.site .cols{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -256,7 +259,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="logo" href="/" aria-label="{BRAND} home"><img src="/brand/logo.svg" alt="{BRAND}" width="206" height="40"></a>
-<nav class="main" aria-label="Main"><a href="/#countries">Countries</a><a href="/#guides">Plan your trip</a><a href="/phrase-cards/">Phrase cards</a><a href="/about/">About</a><a class="btn sm" href="/free-guide/">Free pack</a></nav></div></header>
+<nav class="main" aria-label="Main"><a href="/#countries">Countries</a><a href="/#guides">Plan your trip</a><a href="/phrase-cards/">Phrase cards</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="btn sm"href="/free-guide/">Free pack</a></nav></div></header>
 <main>
 {hero}
 <div class="wrap{' narrow' if narrow else ''}">
@@ -265,8 +268,9 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 </main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><img src="/brand/logo-light.svg" alt="{BRAND}" width="230" height="45"><p style="margin-top:12px">{e(DESCRIPTOR)} Written from over 30 years of travel and {YEARS_VEGAN} years vegan.</p></div>
-<div><h2>Explore</h2><ul><li><a href="/#countries">All countries</a></li><li><a href="/phrase-cards/">Phrase cards</a></li><li><a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a></li><li><a href="/vegan-meals-on-flights/">Vegan meals on flights</a></li><li><a href="/free-guide/">Free pack</a></li><li><a href="/field-guide/">Field guide (PDF)</a></li></ul></div>
-<div><h2>About</h2><ul><li><a href="/about/">About &amp; how I check</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms &amp; disclosure</a></li><li><a href="/photo-credits/">Photo credits</a></li></ul></div>
+<div><h2>Explore</h2><ul><li><a href="/#countries">All countries</a></li><li><a href="/phrase-cards/">Phrase cards</a></li><li><a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a></li><li><a href="/vegan-meals-on-flights/">Vegan meals on flights</a></li><li><a href="/free-guide/">Free pack</a></li><li><a href="/field-guide/">Field guide (PDF)</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+<div><h2>About</h2><ul><li><a href="/about/">About &amp; how I check</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/photo-credits/">Photo credits</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="/legal/">Legal overview</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms &amp; disclosure</a></li><li><a href="/terms/#refunds">Refunds</a></li></ul></div>
 </div><p class="fine">© {YEAR} {BRAND}. Nobody pays to be included. Photos are free-licensed from Wikimedia Commons and credited on each page.</p></div></footer>
 {ERRORS_JS}
 <script>document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a[data-aff]");if(a&&navigator.sendBeacon){{navigator.sendBeacon("/api/click",new URLSearchParams({{brand:a.getAttribute("data-aff"),from:location.pathname}}));}}}},true);</script>
@@ -590,27 +594,35 @@ def contact():
 
 
 def privacy():
-    body = f"""<div class="prose" style="padding-top:40px"><h1>Privacy</h1><p class="meta">Last updated {nice_date(CONTENT_UPDATED)}</p>
+    body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / <a href="/legal/">Legal</a> / Privacy</p><h1>Privacy</h1><p class="meta">Last updated {nice_date(LEGAL_UPDATED)}</p>
 <p>{BRAND} collects as little as possible. This page explains what, why, and your choices.</p>
+<h2 id="who">Who is responsible</h2><p>{BRAND} is run by {AUTHOR} in New Zealand. For anything about your information, email <a href="mailto:{EMAIL}">{EMAIL}</a> or write to {POSTAL}.</p>
 <h2>If you sign up</h2><ul><li>I store your email address, the page you signed up on, the date, the country your connection came from (from Cloudflare), and the wording you agreed to.</li>
 <li>I use it only to send what you asked for: the phrase-card pack and the weekly email. I never sell or share your address.</li>
 <li>Every email has a one-click unsubscribe link. You can also email <a href="mailto:{EMAIL}">{EMAIL}</a> to have your details deleted.</li>
 <li>Signups are stored in a Cloudflare D1 database. Emails are sent through Resend, an email delivery provider that processes your address only to deliver them.</li></ul>
+<h2 id="purchases">If you buy the Field Guide</h2><ul><li>Payment is handled by Stripe. Your card details go to Stripe, not to me; I never see or store your full card number.</li>
+<li>Stripe shares with me what is needed to run the sale: your name, email address, country, the amount and the date. Stripe's own use of your data is covered by the <a href="https://stripe.com/privacy" rel="nofollow">Stripe privacy policy</a>.</li>
+<li>I keep purchase records for as long as New Zealand tax law requires (currently seven years), and use your email only to deal with your purchase, such as a refund or a question you send me.</li></ul>
 <h2>Analytics</h2><p>The site uses Cloudflare Web Analytics, which counts visits without cookies and without tracking you across sites.</p>
-<h2>Cookies and partner links</h2><p>The site itself sets no cookies. Pages load a script from Travelpayouts, the affiliate network I use, which turns links to booking sites such as GetYourGuide and Booking.com into partner links. When you click one, Travelpayouts and the booking site may use cookies to record that the booking came from this site, so I can earn a commission at no cost to you. The site also counts partner-link clicks (which page, which brand), without any personal details.</p>
-<h2>Your rights</h2><p>You can ask to see, correct or delete your information at any time by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are in New Zealand, the Privacy Act 2020 applies; in the UK or EU, the GDPR. You can complain to your local privacy regulator.</p></div>"""
+<h2 id="cookies">Cookies and partner links</h2><p>The site itself sets no cookies. Pages load a script from Travelpayouts, the affiliate network I use, which turns links to booking sites such as GetYourGuide and Booking.com into partner links. When you click one, Travelpayouts and the booking site may use cookies to record that the booking came from this site, so I can earn a commission at no cost to you. The site also counts partner-link clicks (which page, which brand), without any personal details.</p>
+<h2>Where your information is stored</h2><p>Cloudflare, Resend and Stripe run their services from data centres outside New Zealand, including in the United States, so your details may be stored there. Each provider handles them under its own published privacy and security terms, and only to provide its service to this site.</p>
+<h2>Your rights</h2><p>You can ask to see, correct or delete your information at any time by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are in New Zealand, the Privacy Act 2020 applies; in the UK or EU, the GDPR. You can complain to your local privacy regulator; in New Zealand that is the Office of the Privacy Commissioner.</p></div>"""
     return "/privacy/", page(path="/privacy/", title="Privacy Policy", description=f"How {BRAND} handles your information.", body=body, narrow=True)
 
 
 def terms():
-    body = f"""<div class="prose" style="padding-top:40px"><h1>Terms and disclosure</h1><p class="meta">Last updated {nice_date(CONTENT_UPDATED)}</p>
-<h2>Information, not a guarantee</h2><p>Recipes change between kitchens. The guides say what is traditional and what to ask about, but always confirm ingredients where you eat, especially if you have an allergy.</p>
-<h2>Independence</h2><p>Nobody pays to be included or to be ranked. Some links may be affiliate links, which earn a small commission at no cost to you. They are marked, and they never decide what is recommended.</p>
+    body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / <a href="/legal/">Legal</a> / Terms</p><h1>Terms and disclosure</h1><p class="meta">Last updated {nice_date(LEGAL_UPDATED)}</p>
+<p>By using {BRAND} you agree to these terms. {BRAND} is run by {AUTHOR} in New Zealand.</p>
+<h2 id="information">Information, not a guarantee</h2><p>Recipes change between kitchens. The guides say what is traditional and what to ask about, but always confirm ingredients where you eat, especially if you have an allergy. The guides are general information, not medical or dietary advice.</p>
+<h2 id="affiliates">Independence and affiliate disclosure</h2><p>Nobody pays to be included or to be ranked. Some links may be affiliate links, which earn a small commission at no cost to you. They are marked, and they never decide what is recommended.</p>
 <h2>Paid products</h2><p>The Field Guide is a digital PDF for your personal use, sold through Stripe. Please don't share or resell the file. If there's a problem with your purchase, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2 id="refunds">Refunds</h2><p>If the Field Guide isn't useful to you, email <a href="mailto:{EMAIL}">{EMAIL}</a> within {REFUND_DAYS} days of buying and you get a full refund to your original payment method. You don't need to return anything; please delete the file. There is nothing to ship: the PDF is a download, delivered instantly at no cost.</p>
 <h2>Photos</h2><p>Photos are free-licensed from Wikimedia Commons under the licences shown beside each one, resized for the web. See <a href="/photo-credits/">photo credits</a>.</p>
 <h2>Copyright</h2><p>Text © {YEAR} {BRAND}. Phrase cards may be printed and shared for personal use.</p>
-<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""
+<h2 id="consumer">Your consumer rights</h2><p>Nothing in these terms takes away rights you have under consumer law, such as New Zealand's Consumer Guarantees Act 1993 and Fair Trading Act 1986, or the consumer laws of the country you live in.</p>
+<h2>Changes and governing law</h2><p>If these terms change, the new version is posted here with a new date. These terms are governed by the laws of New Zealand.</p>
+<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a> · {POSTAL}</p></div>"""
     return "/terms/", page(path="/terms/", title="Terms and Disclosure", description=f"Terms of use, independence and affiliate disclosure for {BRAND}.", body=body, narrow=True)
 
 
@@ -625,6 +637,228 @@ def photo_credits():
     body = f"""<div class="prose" style="padding-top:40px"><h1>Photo credits</h1><p>All photos come from Wikimedia Commons under free licences and have been resized for the web. Thank you to every photographer.</p>{table}</div>"""
     return "/photo-credits/", page(path="/photo-credits/", title="Photo Credits", description="Credits and licences for photos used on Vegan Food Travel.",
                                    body=body, indexable=False, narrow=True)
+
+
+def faq(countries):
+    names = ", ".join(cap(c["name"]) for c in countries)
+    qa = [
+        ("About the site", [
+            (f"What is {BRAND}?",
+             f"A set of free guides to the traditional local food of {N_COUNTRIES} countries, for vegans. Each guide shows which dishes are vegan by tradition, which you can ask for vegan, what hidden ingredients to watch for, and a sentence in the local language to show your server.",
+             f"A set of free guides to the traditional local food of {N_COUNTRIES} countries, for vegans. Each guide shows which dishes are vegan by tradition, which you can ask for vegan, what hidden ingredients to watch for, and a sentence in the local language to show your server."),
+            ("Who writes the guides?",
+             f"{AUTHOR}, a New Zealander who has travelled for over 30 years and has been vegan since {VEGAN_SINCE}.",
+             f'<a href="/about/">{AUTHOR}</a>, a New Zealander who has travelled for over 30 years and has been vegan since {VEGAN_SINCE}.'),
+            ("Which countries do you cover?",
+             f"{names}. I only cover countries I have been to and eaten in.",
+             f'{e(names)}. I only cover countries I have been to and eaten in. <a href="/#countries">See all the country guides</a>.'),
+            ("Can I suggest a country or a correction?",
+             f"Yes. Email {EMAIL}. Corrections are dated on the guide they change.",
+             f'Yes. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. Corrections are dated on the guide they change.'),
+        ]),
+        ("Using the guides", [
+            ("What do the dish labels mean?",
+             "Vegan by tradition: the standard recipe has no animal products. Usually vegan, check: most versions are vegan, but some cooks add an animal ingredient. Ask for it vegan: easy to make vegan if you ask. Not vegan as standard: included so you know what to avoid or ask about.",
+             "<b>Vegan by tradition</b>: the standard recipe has no animal products. <b>Usually vegan: check</b>: most versions are vegan, but some cooks add an animal ingredient. <b>Ask for it vegan</b>: easy to make vegan if you ask. <b>Not vegan as standard</b>: included so you know what to avoid or ask about."),
+            ("Are the guides safe to rely on if I have a food allergy?",
+             "No. Recipes vary between kitchens, and the guides are general information. If you have an allergy, always confirm ingredients with the people who cook your food.",
+             "No. Recipes vary between kitchens, and the guides are general information. If you have an allergy, always confirm ingredients with the people who cook your food."),
+            ("How do I ask for vegan food where I don't speak the language?",
+             "Show the phrase card for that country: one sentence in the local language that says exactly what you don't eat. The how-to-ask guide covers the three questions that work almost anywhere.",
+             'Show the <a href="/phrase-cards/">phrase card</a> for that country: one sentence in the local language that says exactly what you don\'t eat. <a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a> covers the three questions that work almost anywhere.'),
+            ("Can I print and share the phrase cards?",
+             "Yes, for personal use. Print them, save them to your phone or give them to friends you travel with.",
+             "Yes, for personal use. Print them, save them to your phone or give them to friends you travel with."),
+        ]),
+        ("The free pack and emails", [
+            ("What is the free phrase-card pack?",
+             f"A printable PDF with one card per country: the vegan sentence in the local language, the things that most often catch vegans out, and the safest traditional dishes to order. It's free when you sign up.",
+             f'A printable PDF with one card per country: the vegan sentence in the local language, the things that most often catch vegans out, and the safest traditional dishes to order. It\'s free when you <a href="/free-guide/">sign up</a>.'),
+            ("How often will you email me?",
+             "A short welcome series after you sign up, then one email each Sunday: one country, one dish, one phrase.",
+             "A short welcome series after you sign up, then one email each Sunday: one country, one dish, one phrase."),
+            ("How do I unsubscribe?",
+             f"Click the unsubscribe link at the bottom of any email. It takes one click. You can also email {EMAIL} to have your details deleted.",
+             f'Click the unsubscribe link at the bottom of any email. It takes one click. You can also email <a href="mailto:{EMAIL}">{EMAIL}</a> to have your details deleted.'),
+        ]),
+        ("The Field Guide (PDF)", [
+            ("What is the Field Guide?",
+             f"Every guide on the site in one 100-page PDF you can read with no signal, for {PRICE}. The guides stay free online; the PDF is for markets, flights and roaming.",
+             f'Every guide on the site in one 100-page PDF you can read with no signal, for {PRICE}. The guides stay free online; the PDF is for markets, flights and roaming. <a href="/field-guide/">See what\'s inside</a>.'),
+            ("How do I get the Field Guide after paying?",
+             "Pay securely with Stripe and you go straight to a download page. Bookmark it to download the latest edition again later. Stripe also emails your receipt.",
+             "Pay securely with Stripe and you go straight to a download page. Bookmark it to download the latest edition again later. Stripe also emails your receipt."),
+            ("Can I get a refund?",
+             f"Yes. Email {EMAIL} within {REFUND_DAYS} days of buying for a full refund. You don't need to return anything.",
+             f'Yes. Email <a href="mailto:{EMAIL}">{EMAIL}</a> within {REFUND_DAYS} days of buying for a full refund. You don\'t need to return anything. See the <a href="/terms/#refunds">refund terms</a>.'),
+        ]),
+        ("Money and independence", [
+            ("Do restaurants or brands pay to be included?",
+             "No. Nobody pays to be included or ranked.",
+             "No. Nobody pays to be included or ranked."),
+            ("How does the site make money?",
+             "From the Field Guide, and from some partner links: if you book through one, I may earn a small commission at no extra cost to you. Partner links are marked and never decide what I recommend.",
+             'From the <a href="/field-guide/">Field Guide</a>, and from some partner links: if you book through one, I may earn a small commission at no extra cost to you. Partner links are marked and never decide what I recommend. See the <a href="/terms/#affiliates">affiliate disclosure</a>.'),
+        ]),
+    ]
+    sections = "".join(f'<h2>{e(h)}</h2><div class="faq">' + "".join(f"<h3>{e(q)}</h3><p>{a_html}</p>" for q, _, a_html in items) + "</div>"
+                       for h, items in qa)
+    body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / FAQ</p>
+<h1>Frequently asked questions</h1>
+<p class="lead">Quick answers about the guides, the free pack, the Field Guide and how the site is run. Country-specific questions are answered at the end of each <a href="/#countries">country guide</a>.</p>
+{sections}
+<p class="muted" style="margin-top:36px">Not answered here? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+{cta_block("/faq/")}"""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": SITE + "/faq/",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, items in qa for q, a, _ in items]}
+    return "/faq/", page(path="/faq/", title=f"FAQ: {BRAND}", description=f"Answers about {BRAND}: the country guides, dish labels, the free phrase-card pack, the Field Guide PDF, refunds and how the site is funded.",
+                         body=body, jsonld=[ld, breadcrumb([("Home", "/"), ("FAQ", "/faq/")])], narrow=True)
+
+
+def legal():
+    rows = [("Privacy policy", "/privacy/", "What is collected when you sign up or buy, who processes it, and your rights."),
+            ("Cookies", "/privacy/#cookies", "The site sets no cookies of its own; partner links may, only when you click one."),
+            ("Terms of use", "/terms/", "The rules for using the site, the phrase cards and the Field Guide."),
+            ("Affiliate disclosure", "/terms/#affiliates", "How partner links work and why they never decide what is recommended."),
+            ("Refund policy", "/terms/#refunds", f"Full refund on the Field Guide within {REFUND_DAYS} days. Nothing to return."),
+            ("Food and allergy disclaimer", "/terms/#information", "The guides are general information; always confirm ingredients where you eat."),
+            ("Your consumer rights", "/terms/#consumer", "Nothing on this site takes away your rights under consumer law."),
+            ("Photo credits and licences", "/photo-credits/", "Every photo, its photographer and its free licence.")]
+    items = "".join(f'<li><a href="{p}"><b>{e(t)}</b><span>{e(d)}</span></a></li>' for t, p, d in rows)
+    body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / Legal</p>
+<h1>Legal</h1><p class="meta">Last updated {nice_date(LEGAL_UPDATED)}</p>
+<p class="lead">Everything legal about {BRAND}, in one place and in plain English.</p>
+<ul class="plan">{items}</ul>
+<h2>Who runs this site</h2>
+<p>{BRAND} is run by {AUTHOR} in New Zealand.</p>
+<ul><li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Postal address: {POSTAL}</li><li>Payments: processed by Stripe</li><li>Hosting: Cloudflare</li></ul>
+<p class="muted">Questions about any of these pages? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>"""
+    return "/legal/", page(path="/legal/", title=f"Legal: Privacy, Terms, Refunds and Disclosures | {BRAND}",
+                           description=f"All legal information for {BRAND}: privacy policy, cookies, terms of use, affiliate disclosure, refund policy and who runs the site.",
+                           body=body, jsonld=[breadcrumb([("Home", "/"), ("Legal", "/legal/")])], narrow=True)
+
+
+# ---------------------------------------------------------------- blog
+EASE_GROUPS = [  # (heading, intro, test on the guide's own ease rating)
+    ("Very easy", "Vegan options are widely labelled and easy to find, even away from the big cities.", lambda s: s.startswith("Very easy")),
+    ("Easy", "Vegan food is easy to find and most kitchens understand the request. Some need one extra question, noted in each rating.", lambda s: s in ("Easy",) or s.startswith("Easy, ")),
+    ("Easy once you know one word", "One local word unlocks a whole vegetarian tradition. Learn it before you land.", lambda s: s.startswith("Easy if")),
+    ("Easy in cities, harder outside them", "Big cities have vegan restaurants; in the countryside you rely on the traditional dishes and on asking.", lambda s: s.startswith("Easy in")),
+    ("Medium", "Good vegan dishes exist, but animal fats and stocks are common. Ask every time.", lambda s: s.startswith("Medium")),
+    ("Hard without planning", "Hidden animal ingredients such as fish stock are common, even in dishes that look vegetarian. Plan your meals and carry the phrase card.", lambda s: s.startswith("Hard")),
+]
+WATCH_THEMES = [
+    ("Meat, chicken or fish stock in soups, rice and sauces", ("stock", "broth", "caldo", "brühe", "bouillon", "dashi")),
+    ("Butter, ghee or lard", ("butter", "ghee", "lard", "schmalz", "manteca", "dripping")),
+    ("Fish sauce, shrimp paste or dried fish", ("fish sauce", "shrimp", "maldive fish", "bonito", "anchov", "worcestershire", "oyster sauce", "fish crackers")),
+    ("Egg in batters, pasta, noodles and rice", ("egg",)),
+    ("Cheese, cream or yoghurt added on top", ("cheese", "queso", "cream", "yogurt", "yoghurt", "parmesan", "feta", "paneer")),
+    ("Bits of meat added to vegetable dishes", ("ham", "bacon", "lardons", "speck", "chouriço", "minced meat")),
+    ("Honey and gelatine in sweets and drinks", ("honey", "gelatine")),
+]
+
+
+def dish_li(d):
+    local = f" <i>({e(d['local'])})</i>" if d.get("local") and d["local"] != d["name"] else ""
+    return f"<li><b>{e(d['name'])}</b>{local}: {e(d['note'])}</li>"
+
+
+def blog_posts(countries):
+    posts = []
+    # 1. Dishes that are vegan by tradition
+    rows = []
+    for c in countries:
+        v = [d for d in c["dishes"] + c.get("more_dishes", []) if d["status"] == "vegan"]
+        if v:
+            rows.append((c, v))
+    rows.sort(key=lambda r: -len(r[1]))
+    total = sum(len(v) for _, v in rows)
+    secs = "".join(f'<h2>{e(cap(c["name"]))} <span class="muted" style="font-size:16px;font-weight:400">· {len(v)} dish{"es" if len(v) > 1 else ""}</span></h2><ul>'
+                   + "".join(dish_li(d) for d in v)
+                   + f'</ul><p><a href="{country_path(c)}">Full {e(cap(c["name"]))} guide</a></p>' for c, v in rows)
+    top = ", ".join(f"{cap(c['name'])} ({len(v)})" for c, v in rows[:3])
+    posts.append({"slug": "dishes-that-are-already-vegan", "kicker": "Round-up",
+                  "title": f"{total} Traditional Dishes That Are Already Vegan, from {len(rows)} Countries",
+                  "h1": f"{total} traditional dishes that are already vegan, from {len(rows)} countries",
+                  "description": f"The local dishes whose standard recipe has no animal products, country by country: from socca in Nice to Turkish and Greek olive-oil dishes. {total} dishes in {len(rows)} countries.",
+                  "lead": f"You don't need a vegan restaurant to eat well abroad. These {total} dishes are vegan in their traditional recipe, so you can order them where the locals eat. The countries with the most: {top}.",
+                  "body": f"""<p>Every dish below is marked <span class="badge s-vegan">Vegan by tradition</span> in its country guide: the standard recipe has no meat, fish, dairy, eggs or honey. Kitchens can still change a recipe, so ask the question on the <a href="/phrase-cards/">phrase card</a> when you order, especially in tourist areas.</p>
+<p>Dishes marked "usually vegan" or "ask for it vegan" are not listed here; you'll find hundreds more of those in the country guides.</p>{secs}
+<h2>How to use this list</h2><ul><li>Save the dish names for the country you're visiting and look for them on menus and market stalls.</li>
+<li>Learn the local name: it's shown in brackets where it differs from the English one.</li>
+<li>Still ask. "Is there butter, meat stock or fish in this?" takes five seconds and saves a bad surprise. <a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a> has the three questions that work almost anywhere.</li></ul>"""})
+    # 2. Hidden animal ingredients
+    counts = []
+    for theme, keys in WATCH_THEMES:
+        hit = [c for c in countries if any(any(k in w.lower() for k in keys) for w in c["watch"])]
+        counts.append((theme, hit))
+    counts.sort(key=lambda t: -len(t[1]))
+    table = ('<table class="phrases"><thead><tr><th>What to watch for</th><th>Countries where it\'s a top watch-out</th></tr></thead><tbody>'
+             + "".join(f"<tr><td>{e(t)}</td><td>{len(h)} of {len(countries)}: {e(', '.join(c.get('short') or c['name'] for c in h))}</td></tr>" for t, h in counts if h)
+             + "</tbody></table>")
+    per = "".join(f'<h3><a href="{country_path(c)}">{e(cap(c["name"]))}</a></h3><ul>' + "".join(f"<li>{e(w)}</li>" for w in c["watch"]) + "</ul>" for c in countries)
+    posts.append({"slug": "hidden-animal-ingredients-abroad", "kicker": "What to watch for",
+                  "title": f"Hidden Animal Ingredients to Watch for Abroad, in {len(countries)} Countries",
+                  "h1": f"Hidden animal ingredients to watch for abroad, in {len(countries)} countries",
+                  "description": f"The animal ingredients that most often end up in 'vegetable' dishes abroad: stock, butter, lard, fish sauce, shrimp paste and more. The top watch-outs for {len(countries)} countries.",
+                  "lead": f"Most vegan slip-ups abroad don't come from meat on the plate. They come from what you can't see: the stock in the rice, the butter on the vegetables, the fish sauce in the dressing. Here are the top watch-outs from all {len(countries)} country guides.",
+                  "body": f"""<h2>The most common hidden ingredients</h2><p>Each country guide lists the four or five things that most often catch vegans out there. Grouped together, the same few culprits come up again and again:</p>{table}
+<p>The lesson: a dish that looks like vegetables can still be cooked in meat stock or animal fat. Ask about the cooking liquid and the fat, not just what's in the bowl.</p>
+<h2>Country by country</h2>{per}
+<h2>What to say</h2><p>Each <a href="/phrase-cards/">phrase card</a> names the ingredients you don't eat in the local language, so the kitchen knows that "no meat" also means no stock, no lard and no fish sauce. Recipes vary, so always confirm, especially if you have an allergy.</p>"""})
+    # 3. Easiest countries
+    groups = ""
+    for head, intro, test in EASE_GROUPS:
+        cs = [c for c in countries if test(c["ease"])]
+        if not cs:
+            continue
+        lis = "".join(f'<li><a href="{country_path(c)}"><b>{e(cap(c["name"]))}</b><span><i>{e(c["ease"])}.</i> {e(c["summary"])}</span></a></li>' for c in cs)
+        groups += f'<h2>{e(head)} <span class="muted" style="font-size:16px;font-weight:400">· {len(cs)}</span></h2><p>{e(intro)}</p><ul class="plan">{lis}</ul>'
+    posts.append({"slug": "easiest-countries-for-vegan-travel", "kicker": "Trip planning",
+                  "title": f"The Easiest Countries for Vegan Travel: {len(countries)} Countries Grouped by How Much Planning They Take",
+                  "h1": f"The easiest countries for vegan travel, grouped by how much planning they take",
+                  "description": f"Which countries are easy for vegans and which need planning? {len(countries)} countries grouped from very easy (Australia, New Zealand) to hard without planning (Japan).",
+                  "lead": f"Some countries make vegan travel effortless. Others are wonderful once you know what to order, and a few need real planning. Here are all {len(countries)} countries on this site, grouped by the ease rating in each guide.",
+                  "body": f"""<p>The rating is about eating vegan in everyday places, not about how many vegan restaurants a capital city has. A country can be hard in general and still have a great vegan scene in one city, so read the full guide before you decide.</p>{groups}
+<h2>Before you go, anywhere</h2><ul><li>Save the <a href="/phrase-cards/">phrase card</a> for the country to your phone.</li><li>Order a vegan meal for your flight at least 48 hours ahead: see <a href="/vegan-meals-on-flights/">vegan meals on flights</a>.</li><li>Book somewhere with a kitchen if the country is rated medium or hard: see <a href="/vegan-friendly-accommodation/">vegan-friendly accommodation</a>.</li></ul>"""})
+    for p in posts:
+        p["date"] = BLOG_DATE
+    return posts
+
+
+def blog_post(p, posts):
+    path = f"/blog/{p['slug']}/"
+    others = "".join(f'<li><a href="/blog/{q["slug"]}/">{e(q["h1"][0].upper() + q["h1"][1:])}</a></li>' for q in posts if q is not p)
+    body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<p class="eyebrow">{e(p['kicker'])}</p>
+<h1>{e(p['h1'][0].upper() + p['h1'][1:])}</h1>
+<p class="meta">By <a href="/about/">{AUTHOR}</a> · {nice_date(p['date'])}</p>
+<p class="lead">{e(p['lead'])}</p>
+{p['body']}
+{buy_box()}
+<h2>More from the blog</h2><ul>{others}</ul></div>
+{cta_block(path)}"""
+    art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"][0].upper() + p["h1"][1:], "description": p["description"],
+           "inLanguage": "en", "datePublished": p["date"], "dateModified": p["date"], "mainEntityOfPage": SITE + path,
+           "image": f"{SITE}/brand/og.png", "author": person(), "publisher": org()}
+    crumbs = breadcrumb([("Home", "/"), ("Blog", "/blog/"), (p["h1"][0].upper() + p["h1"][1:], path)])
+    return path, page(path=path, title=p["title"], description=p["description"], body=body, jsonld=[art, crumbs], narrow=True)
+
+
+def blog_index(posts):
+    cards = "".join(f"""<li><a class="card" href="/blog/{p['slug']}/"><div class="body"><span class="kicker">{e(p['kicker'])} · {nice_date(p['date'])}</span>
+<span class="name">{e(p['h1'][0].upper() + p['h1'][1:])}</span><span>{e(p['lead'])}</span></div></a></li>""" for p in posts)
+    body = f"""<p class="crumbs" style="margin-top:28px"><a href="/">Home</a> / Blog</p>
+<h1>The {BRAND} blog</h1>
+<p class="lead">Round-ups and practical notes for eating vegan abroad, drawn from the country guides. New posts arrive alongside the Sunday email.</p>
+<ul class="grid">{cards}</ul>
+<h2>Trip-planning guides</h2><ul>{guide_links(GUIDE_LIST)}</ul>
+{cta_block("/blog/")}"""
+    ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog/", "publisher": org(),
+          "blogPost": [{"@type": "BlogPosting", "headline": p["h1"][0].upper() + p["h1"][1:], "url": f"{SITE}/blog/{p['slug']}/", "datePublished": p["date"]} for p in posts]}
+    return "/blog/", page(path="/blog/", title=f"Blog: Vegan Travel Round-ups and Tips | {BRAND}",
+                          description="Round-ups for eating vegan abroad: traditional dishes that are already vegan, hidden animal ingredients by country, and the easiest countries for vegan travel.",
+                          body=body, jsonld=[ld, breadcrumb([("Home", "/"), ("Blog", "/blog/")])])
 
 
 ROBOTS = f"""# {BRAND}: search engines and AI search crawlers are welcome.
@@ -723,15 +957,20 @@ def build():
     global GUIDE_LIST
     GUIDE_LIST = guides
     pages = [home(countries), about(), phrase_cards(countries), free_guide(), thanks(), unsubscribed(),
-             contact(), privacy(), terms(), photo_credits(), field_guide(countries), field_guide_thanks()] + [country_page(c, countries, i) for i, c in enumerate(countries)] + \
-            [guide_page(g, guides, countries) for g in guides]
+             contact(), privacy(), terms(), photo_credits(), field_guide(countries), field_guide_thanks(), faq(countries), legal()] + \
+            [country_page(c, countries, i) for i, c in enumerate(countries)] + [guide_page(g, guides, countries) for g in guides]
+    posts = blog_posts(countries)
+    pages += [blog_index(posts)] + [blog_post(p, posts) for p in posts]
     for path, content in pages:
         target = OUT / "index.html" if path == "/" else OUT / path.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content)
     indexable = ["/", "/about/", "/phrase-cards/", "/free-guide/", "/field-guide/", "/contact/", "/privacy/", "/terms/"] + \
-                [country_path(c) for c in countries if c["verified"]] + [f"/{g['slug']}/" for g in guides]
-    sm = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{CONTENT_UPDATED}</lastmod></url>" for p in indexable)
+                [country_path(c) for c in countries if c["verified"]] + [f"/{g['slug']}/" for g in guides] + \
+                ["/faq/", "/legal/", "/blog/"] + [f"/blog/{p['slug']}/" for p in posts]
+    lastmod = {"/privacy/": LEGAL_UPDATED, "/terms/": LEGAL_UPDATED, "/legal/": LEGAL_UPDATED, "/faq/": BLOG_DATE, "/blog/": max(p["date"] for p in posts)}
+    lastmod.update({f"/blog/{p['slug']}/": p["date"] for p in posts})
+    sm = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod.get(p, CONTENT_UPDATED)}</lastmod></url>" for p in indexable)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
     (OUT / "robots.txt").write_text(ROBOTS)
     (OUT / "_headers").write_text(HEADERS)
