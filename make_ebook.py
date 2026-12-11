@@ -41,16 +41,25 @@ def main():
     g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
     guides = g.GUIDES
     credits = json.loads((ROOT / "data/photo_credits.json").read_text())
-    logo = (ROOT / "static/brand/logo.svg").read_text()
+    logo = (ROOT / "static/brand/logo-light.svg").read_text()
+    from PIL import Image
+    cover_img = Path(tempfile.gettempdir()) / "vft-ebook-cover.jpg"
+    im = Image.open(ROOT / "static/img/home-hero-1600.webp").convert("RGB"); im.thumbnail((1400, 1400)); im.save(cover_img, quality=78, optimize=True)
+    cover_credit = credits.get("home/hero", {}).get("author", "")
+    n_langs = len({c["phrase_lang"].split(" (")[0] for c in cs})
     edition = date.today().strftime("%B %Y")
 
     words = "<table><tr><th>Country</th><th>The word for vegan</th></tr>" + "".join(
         f"<tr><td>{e(cap(c['name']))}</td><td>{e(c['word'])}</td></tr>" for c in cs) + "</table>"
 
     toc = "".join(f"<li>{e(cap(c['name']))}</li>" for c in cs)
-    parts = [f"""<section class="cover"><div class="logo">{logo}</div>
-<h1>The Vegan Food Travel Field Guide</h1><p class="sub">The local food of {len(cs)} countries, vegan by tradition. Offline, in your pocket.</p>
-<p class="by">Richard Prouse · {edition} edition</p></section>""",
+    parts = [f"""<section class="cover"><img class="bg" src="file://{cover_img}" alt=""><div class="shade"></div>
+<div class="in"><div class="logo">{logo}</div>
+<div class="mid"><p class="kick2">The offline field guide</p><h1>Eat like a local.<br>Stay vegan.</h1>
+<p class="sub">The traditional food of {len(cs)} countries: what is vegan, what to ask for, and exactly how to ask.</p>
+<p class="pills"><span>{len(cs)} countries</span><span>{n_langs} languages</span><span>Phrase cards</span><span>Works offline</span></p></div>
+<p class="by">Richard Prouse · {edition} edition</p></div>
+<p class="credit">Cover photo: {e(cover_credit)}, CC0</p></section>""",
              f"""<section class="chap"><h1>How to use this guide</h1>
 <p>I've travelled for over 30 years and been vegan since 2015. This guide is everything on veganfoodtravel.com, in one file you can read with no signal.</p>
 <p>Each country chapter lists the traditional dishes that are vegan or can be, what to watch for, and the sentence to show your server. Every dish has a label:</p>
@@ -112,13 +121,21 @@ def main():
 
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Vegan Food Travel Field Guide</title><style>
 @page{{size:A5;margin:14mm 13mm 16mm}}
-body{{font-family:Inter,"Noto Sans",system-ui,sans-serif;color:#1d2a22;font-size:9.6pt;line-height:1.45}}
+body{{margin:0;font-family:Inter,"Noto Sans",system-ui,sans-serif;color:#1d2a22;font-size:9.6pt;line-height:1.45}}
 h1{{font-family:Georgia,serif;font-size:22pt;margin:0 0 8px;color:#1d2a22}}h2{{font-family:Georgia,serif;font-size:13pt;color:#2F6B45;margin:16px 0 6px}}
 h3{{font-size:10.5pt;margin:12px 0 4px}}a{{color:#2F6B45}}ul{{padding-left:16px}}li{{margin:3px 0}}
 .chap{{page-break-before:always}}.kick{{text-transform:uppercase;letter-spacing:.12em;font-size:7.5pt;color:#2F6B45;margin:0 0 2px;font-weight:700}}
 .lead{{font-size:10.5pt}}.small{{font-size:7.8pt;color:#555}}
-.cover{{height:178mm;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#FBFAF6}}
-.cover .logo svg{{width:70mm;height:auto}}.cover h1{{font-size:26pt;margin-top:14mm}}.sub{{font-size:12pt}}.by{{margin-top:14mm;color:#555}}
+@page cover{{margin:0}}
+.cover{{page:cover;position:relative;width:100%;height:209mm;overflow:hidden;color:#fff;background:#1d2a22}}
+.cover img.bg{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+.cover .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,32,24,.72) 0%,rgba(18,32,24,.35) 38%,rgba(18,32,24,.82) 72%,rgba(18,32,24,.95) 100%)}}
+.cover .in{{position:absolute;inset:0;padding:16mm 14mm 14mm;display:flex;flex-direction:column;justify-content:space-between}}
+.cover .logo svg{{width:62mm;height:auto}}.cover .kick2{{text-transform:uppercase;letter-spacing:.16em;font-size:8pt;color:#bfe3c9;font-weight:700;margin:0 0 4mm}}
+.cover h1{{color:#fff;font-size:30pt;line-height:1.08;margin:0 0 5mm}}.cover .sub{{font-size:12pt;line-height:1.4;margin:0 0 6mm;max-width:112mm}}
+.cover .pills span{{display:inline-block;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:1.2mm 3.4mm;margin:0 2mm 2mm 0;font-size:8.5pt;font-weight:600}}
+.cover .by{{color:#e8f0ea;font-size:9pt;margin:0;border-top:1px solid rgba(255,255,255,.3);padding-top:4mm}}
+.cover .credit{{position:absolute;right:4mm;bottom:2mm;margin:0;font-size:5.5pt;color:rgba(255,255,255,.6)}}
 img.hero{{width:100%;height:46mm;object-fit:cover;border-radius:8px;margin:6px 0 8px}}
 .badge{{display:inline-block;color:#fff;font-size:7pt;font-weight:700;padding:1px 6px;border-radius:9px;margin-right:5px;vertical-align:1px}}
 ul.dishes{{list-style:none;padding:0}}ul.dishes li{{margin:0 0 7px;break-inside:avoid}}ul.key{{list-style:none;padding:0}}

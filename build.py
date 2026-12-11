@@ -19,6 +19,7 @@ GUIDE_LIST = []
 BUY_URL = "https://buy.stripe.com/aFa6oH0LJ5GL1Iy4nI0sU08"
 EBOOK_PATH = "/files/f7c2a9e41b6d4e08a3c5/vegan-food-travel-field-guide.pdf"
 PRICE = "US$9"
+FG_IMG = "/img/field-guide"  # cover and sample pages rendered from the PDF (make_ebook.py)
 N_COUNTRIES = 0
 REFUND_DAYS = 14  # Field Guide money-back window (stated on /field-guide/ and /terms/)
 # Digital download: delivered instantly by link, free, anywhere. Google needs explicit countries.
@@ -133,7 +134,7 @@ header.site .wrap{display:flex;justify-content:space-between;align-items:center;
 nav.main a{text-decoration:none;color:var(--ink);font-weight:500;padding:8px 12px;border-radius:999px}nav.main a:hover{background:#eef0ea}
 .btn{display:inline-block;background:var(--brand);color:#fff!important;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;border:0;font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(47,107,69,.25)}
 .btn:hover{background:var(--brand-d)}.btn.sm{padding:9px 16px;font-size:15px;box-shadow:none}.btn.ghost{background:transparent;color:var(--ink)!important;border:2px solid currentColor;box-shadow:none}
-@media(max-width:720px){nav.main a:not(.btn){display:none}}
+@media(max-width:1040px){nav.main a.wide{display:none}}@media(max-width:720px){nav.main a:not(.btn){display:none}}
 .hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#24553a}
 .hero img,.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,25,16,.72),rgba(10,25,16,.25) 70%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,25,16,.7))}
@@ -160,9 +161,17 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,42,34,.08),
 figure.portrait{float:right;width:min(300px,40%);margin:6px 0 18px 26px}figure.portrait img{width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
 @media (max-width:600px){figure.portrait{float:none;width:100%;margin:10px 0 18px}}
 .small-note{font-size:14px;margin-top:-14px}
-.buybox{display:flex;gap:22px;align-items:center;justify-content:space-between;background:#F1EFE6;border:1px solid rgba(47,107,69,.18);border-radius:18px;padding:20px 24px;margin:30px 0}
-.buybox h3{margin:2px 0 6px;font-size:20px}.buybox p{margin:0}.buybox .btn{flex:none}
-@media (max-width:640px){.buybox{flex-direction:column;align-items:flex-start}}
+.buybox{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:#F1EFE6;border:1px solid rgba(47,107,69,.18);border-radius:18px;padding:20px 24px;margin:30px 0}
+.buybox h3{margin:2px 0 6px;font-size:20px}.buybox p{margin:0}.buybox .acts{display:flex;flex-direction:column;gap:8px;align-items:center}.buybox .acts a.more{font-size:14px}
+.buybox .cov{width:92px;height:auto;border-radius:4px;box-shadow:0 6px 18px rgba(29,42,34,.25);transform:rotate(-3deg)}
+@media (max-width:640px){.buybox{grid-template-columns:auto 1fr}.buybox .acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.buybox .cov{width:70px}}
+.fg-top{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:40px;align-items:center;padding:40px 0 10px}
+.fg-top .cov{width:100%;height:auto;border-radius:6px;box-shadow:0 18px 44px rgba(29,42,34,.3)}
+.fg-top .price{font-family:var(--serif);font-size:34px;font-weight:700;margin:0 8px 0 0;vertical-align:middle}
+.fg-top ul.ticks{list-style:none;padding:0;margin:16px 0}.fg-top ul.ticks li::before{content:"✓ ";color:var(--brand);font-weight:800}
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 8px;padding:0;list-style:none}
+.inside img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);background:#fff}.inside figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+@media (max-width:720px){.fg-top{grid-template-columns:1fr;gap:24px}.fg-top .cov{max-width:240px}.inside{grid-template-columns:1fr 1fr}}
 ol.toc2{columns:2}
 .plan{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0 30px}
 .plan a{display:block;height:100%;background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);text-decoration:none;color:inherit}
@@ -259,7 +268,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="logo" href="/" aria-label="{BRAND} home"><img src="/brand/logo.svg" alt="{BRAND}" width="206" height="40"></a>
-<nav class="main" aria-label="Main"><a href="/#countries">Countries</a><a href="/#guides">Plan your trip</a><a href="/phrase-cards/">Phrase cards</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="btn sm"href="/free-guide/">Free pack</a></nav></div></header>
+<nav class="main" aria-label="Main"><a href="/#countries">Countries</a><a class="wide" href="/#guides">Plan your trip</a><a href="/phrase-cards/">Phrase cards</a><a href="/field-guide/">Field Guide</a><a href="/blog/">Blog</a><a class="wide" href="/about/">About</a><a class="btn sm" href="/free-guide/">Free pack</a></nav></div></header>
 <main>
 {hero}
 <div class="wrap{' narrow' if narrow else ''}">
@@ -268,7 +277,7 @@ def page(*, path, title, description, body, jsonld=(), indexable=True, og=None, 
 </main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><img src="/brand/logo-light.svg" alt="{BRAND}" width="230" height="45"><p style="margin-top:12px">{e(DESCRIPTOR)} Written from over 30 years of travel and {YEARS_VEGAN} years vegan.</p></div>
-<div><h2>Explore</h2><ul><li><a href="/#countries">All countries</a></li><li><a href="/phrase-cards/">Phrase cards</a></li><li><a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a></li><li><a href="/vegan-meals-on-flights/">Vegan meals on flights</a></li><li><a href="/free-guide/">Free pack</a></li><li><a href="/field-guide/">Field guide (PDF)</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+<div><h2>Explore</h2><ul><li><a href="/#countries">All countries</a></li><li><a href="/phrase-cards/">Phrase cards</a></li><li><a href="/how-to-ask-for-vegan-food/">How to ask for vegan food</a></li><li><a href="/vegan-meals-on-flights/">Vegan meals on flights</a></li><li><a href="/free-guide/">Free pack</a></li><li><a href="/field-guide/">Field Guide (PDF)</a></li><li><a href="/blog/">Blog</a></li></ul></div>
 <div><h2>About</h2><ul><li><a href="/about/">About &amp; how I check</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/photo-credits/">Photo credits</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/legal/">Legal overview</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms &amp; disclosure</a></li><li><a href="/terms/#refunds">Refunds</a></li></ul></div>
 </div><p class="fine">© {YEAR} {BRAND}. Nobody pays to be included. Photos are free-licensed from Wikimedia Commons and credited on each page.</p></div></footer>
@@ -408,7 +417,8 @@ def home(countries):
     hero = hero_block("home/hero", "Fresh vegetables and chillies at a market", f"""<p class="eyebrow" style="color:#bfe3c9">Vegan food travel guides</p>
 <h1>Eat like a local.<br>Stay vegan.</h1>
 <p class="lead">The traditional dishes of every country that are already vegan, the ones you can ask for, and exactly how to ask. From over 30 years of travel and {YEARS_VEGAN} years vegan.</p>
-<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="/free-guide/">Get the free phrase cards</a><a class="btn ghost" style="color:#fff!important" href="#countries">Browse countries</a></p>""")
+<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="/free-guide/">Get the free phrase cards</a><a class="btn ghost" style="color:#fff!important" href="#countries">Browse countries</a></p>
+<p style="margin-top:14px;color:#e8f0ea">Travelling with no signal? <a href="/field-guide/" style="color:#fff">Get every guide offline in the Field Guide ({PRICE})</a></p>""")
     body = f"""<h2 id="countries">Start with the world's 10 most-visited countries</h2>
 <p class="muted">Ranked by international arrivals in 2024 (UN Tourism). Each guide covers the local dishes, what to watch for, and a phrase card.</p>
 <ul class="grid">{cards}</ul>
@@ -480,18 +490,27 @@ def book_block(c, path):
 
 
 def buy_box(where=""):
-    return f"""<aside class="buybox"><div><p class="eyebrow">Offline field guide</p><h3>Every guide in one PDF, for when you have no signal</h3>
-<p>All {N_COUNTRIES} countries and the trip-planning guides: every dish, phrase and hidden ingredient. 100 pages, {PRICE}.</p></div>
-<a class="btn" href="/field-guide/">See what's inside</a></aside>"""
+    return f"""<aside class="buybox"><a href="/field-guide/" aria-label="The Vegan Food Travel Field Guide"><img class="cov" src="{FG_IMG}/cover-360.webp" width="360" height="510" alt="Cover of the Vegan Food Travel Field Guide" loading="lazy"></a>
+<div><p class="eyebrow">Offline field guide · {PRICE}</p><h3>Every guide in one PDF, for when you have no signal</h3>
+<p>All {N_COUNTRIES} countries and the trip-planning guides: every dish, phrase and hidden ingredient. 100 pages, {REFUND_DAYS}-day money-back guarantee.</p></div>
+<div class="acts"><a class="btn" href="{BUY_URL}">Buy for {PRICE}</a><a class="more" href="/field-guide/">Look inside</a></div></aside>"""
 
 
 def field_guide(countries):
     toc = "".join(f"<li>{e(cap(c['name']))}</li>" for c in countries)
-    body = f"""<div class="prose" style="padding-top:40px"><p class="crumbs"><a href="/">Home</a> / Field guide</p>
-<p class="eyebrow">{PRICE} · instant download</p>
+    shots = [("inside-contents", "How to use it, the dish labels and the contents"), ("inside-country", "Each country opens with the phrase to show your server"),
+             ("inside-dishes", "Every dish labelled: vegan, check, or ask")]
+    inside = "".join(f'<li><figure style="margin:0"><img src="{FG_IMG}/{f}-600.webp" width="600" height="850" alt="{e(cap_)}" loading="lazy"><figcaption>{e(cap_)}</figcaption></figure></li>' for f, cap_ in shots)
+    body = f"""<p class="crumbs" style="margin-top:28px"><a href="/">Home</a> / Field Guide</p>
+<section class="fg-top"><img class="cov" src="{FG_IMG}/cover-720.webp" srcset="{FG_IMG}/cover-360.webp 360w, {FG_IMG}/cover-720.webp 720w" sizes="(max-width:720px) 240px, 300px" width="720" height="1020" alt="Cover of the Vegan Food Travel Field Guide" fetchpriority="high">
+<div><p class="eyebrow">Offline PDF · instant download</p>
 <h1>The Vegan Food Travel Field Guide</h1>
-<p class="lead">Everything on this site, in one 100-page PDF you can read with no signal: the vegan dishes, what to watch for and the sentence to show your server, for {N_COUNTRIES} countries.</p>
-<p><a class="btn" href="{BUY_URL}">Buy the PDF for {PRICE}</a></p>
+<p class="lead">Everything on this site in one 100-page PDF you can read with no signal: the vegan dishes, what to watch for and the sentence to show your server, for {N_COUNTRIES} countries.</p>
+<ul class="ticks"><li>{N_COUNTRIES} countries and {N_LANGS} languages</li><li>Works offline on any phone, tablet or laptop</li><li>Free updates at the same download link</li><li>{REFUND_DAYS}-day money-back guarantee</li></ul>
+<p><span class="price">{PRICE}</span> <a class="btn" href="{BUY_URL}">Buy the PDF</a></p>
+<p class="muted" style="font-size:14px">Secure payment by Stripe. You go straight to the download page.</p></div></section>
+<div class="prose">
+<h2 id="look-inside">Look inside</h2><ul class="inside">{inside}</ul>
 <h2>Why buy it if the guides are free?</h2>
 <p>The guides stay free online. The field guide is for the moments you need them most and can't load a page: a market with no signal, a long flight, a phone on roaming that costs a fortune. It's also the simplest way to support the site: it has no ads, and nobody pays to be included.</p>
 <h2>What's inside</h2>
@@ -509,7 +528,8 @@ def field_guide(countries):
 <p><a class="btn" href="{BUY_URL}">Buy the PDF for {PRICE}</a></p>
 <p class="muted">Digital PDF for personal use. General information only: recipes vary, so always confirm ingredients locally.</p></div>"""
     prod = {"@context": "https://schema.org", "@type": "Product", "name": "The Vegan Food Travel Field Guide (PDF)",
-            "description": f"Offline guide to vegan food in {N_COUNTRIES} countries.", "image": f"{SITE}/brand/og.png",
+            "description": f"Offline guide to vegan food in {N_COUNTRIES} countries.", "image": [f"{SITE}{FG_IMG}/cover-720.webp", f"{SITE}{FG_IMG}/og.jpg"],
+            "sku": "VFT-FIELD-GUIDE-PDF", "author": {"@type": "Person", "name": AUTHOR},
             "brand": {"@type": "Brand", "name": BRAND},
             "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": SITE + "/field-guide/",
                        "itemCondition": "https://schema.org/NewCondition",
@@ -529,7 +549,7 @@ def field_guide(countries):
                                                    "merchantReturnLink": SITE + "/terms/#refunds"}}}
     return "/field-guide/", page(path="/field-guide/", title=f"The Vegan Food Travel Field Guide: {N_COUNTRIES} Countries Offline (PDF)",
                                  description=f"A 100-page PDF of vegan food in {N_COUNTRIES} countries: dishes, hidden ingredients and local-language phrases, for when you have no signal. {PRICE}.",
-                                 body=body, jsonld=[prod], narrow=True)
+                                 body=body, jsonld=[prod, breadcrumb([("Home", "/"), ("Field Guide", "/field-guide/")])], og=f"{SITE}{FG_IMG}/og.jpg", narrow=True)
 
 
 def field_guide_thanks():
@@ -547,7 +567,8 @@ def thanks():
 <p class="lead">Thank you for signing up. Download the pack now and save it to your phone. A copy with the link will also reach your inbox within a few hours.</p>
 <p><a class="btn" href="{PDF_PATH}" download>Download the PDF</a></p>
 <p class="muted">The weekly email arrives on Sundays: one country, one dish, one phrase. Every email has a one-click unsubscribe link.</p>
-<h2>Where are you going next?</h2><p><a href="/#countries">Browse the country guides</a> or open the <a href="/phrase-cards/">phrase cards</a> on your phone.</p></div>"""
+<h2>Where are you going next?</h2><p><a href="/#countries">Browse the country guides</a> or open the <a href="/phrase-cards/">phrase cards</a> on your phone.</p>
+{buy_box()}</div>"""
     return "/thanks/", page(path="/thanks/", title="Your free phrase-card pack", description="Download your free vegan phrase-card pack.",
                             body=body, indexable=False, narrow=True)
 
