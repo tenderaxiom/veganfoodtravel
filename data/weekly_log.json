@@ -22,5 +22,11 @@
     "date": "2026-12-13",
     "country": "france",
     "dish": "Traditional baguette"
+  },
+  {
+    "week": "2026-W51",
+    "date": "2026-12-20",
+    "country": "spain",
+    "dish": "Gazpacho"
   }
 ]
