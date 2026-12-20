@@ -567,7 +567,6 @@ def field_guide(countries):
                                                    "applicableCountry": SHIP_COUNTRIES,
                                                    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
                                                    "merchantReturnDays": REFUND_DAYS,
-                                                   "returnMethod": "https://schema.org/KeepProduct",
                                                    "returnFees": "https://schema.org/FreeReturn",
                                                    "refundType": "https://schema.org/FullRefund",
                                                    "merchantReturnLink": SITE + "/terms/#refunds"}}}
